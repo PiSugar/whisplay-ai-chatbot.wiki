@@ -1,0 +1,57 @@
+This project can run completely offline on the Pi 5. You can follow the video tutorial to install it step by step, or simply download the pre-built image and use it by inserting it into your Raspberry Pi.
+
+## Hardware Requirement
+
+* Raspberry Pi 5 (8GB or more)
+* Active Cooler for Pi 5
+* tf card (32GB or more)
+* Whisplay HAT (screen, speaker, mic, button)
+* PiSugar 3 Plus (mobile power)
+
+## Video Tutorial
+[Offline AI on Raspberry Pi 5](https://www.youtube.com/watch?v=kFmhSTh167U&t=1s)
+
+## Prebuild Image
+
+Click here to download the image:
+[whisplay_chatbot_offline_20251106.img.gz](https://dash.cloudflare.com/e9bcbf9b0db4fa94f50f62b36c37af80/r2/default/buckets/pisugar-image/objects/whisplay_chatbot_offline_20251106.img.gz/details)
+
+```
+SSH 
+user: pi
+password: raspberry
+
+pisugar-power-manager
+user: admin
+password: admin
+```
+
+
+This image is based on the latest version of the Raspberry Pi OS (Debian Trixie with the Raspberry Pi Desktop 64-bit, 2025-10-01) and comes pre-installed with the following software:
+
+* [Whisper](https://github.com/openai/whisper) (speech recognition, speech-to-text)
+* [Ollama](https://github.com/ollama/ollama) (ollama verion: 0.12.10, default model: qwen3:1.7b)
+* [Piper](https://github.com/OHF-Voice/piper1-gpl) (speech synthesis, text-to-speech)
+* [Whisplay HAT Driver](https://github.com/PiSugar/Whisplay) (driver for the soundcard and screen)
+* [whisplay-ai-chatbot](https://github.com/PiSugar/whisplay-ai-chatbot) (this project, v1.0)
+* [pisugar-power-manager](https://github.com/PiSugar/pisugar-power-manager-rs) (for displaying battery level)
+* [sugar-wifi-conf](https://github.com/PiSugar/sugar-wifi-conf) (config Wi-Fi through BLE)
+
+## How To Use
+
+Use the image burning tool to flash the .img file onto a TF card (no need to configure Wi-Fi). Once the flashing is complete, insert the card into your Raspberry Pi 5 and power it on to start using it. 
+
+If you need to connect to Wi-Fi for further configuration, you can download the [PiSugar APP](https://www.pisugar.net/app/) on your mobile phone. Use the "Wifi Config" feature to discover nearby devices, connect to your Raspberry Pi, and configure the Wi-Fi SSID and password. After a short wait, you will be able to see the Raspberry Pi's local network IP.
+
+The project folder is located at `~/whisplay-ai-chatbot`. You can edit the `.env` file within the folder to configure the settings.
+
+After modifying the configuration, you need to restart the service by running the following command:
+
+```bash
+sudo systemctl restart chatbot.service
+```
+
+This will apply the new settings.
+
+
+
