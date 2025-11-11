@@ -22,6 +22,7 @@ user: pi
 password: raspberry
 
 pisugar-power-manager
+model: pisugar3
 user: admin
 password: admin
 ```
