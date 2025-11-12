@@ -13,7 +13,7 @@ You can follow the video tutorial to install it step by step, or simply download
 ## Prebuild Image
 
 Click here to download the image:
-[whisplay_chatbot_20251112.img.gz](https://image.pisugar.uk/whisplay_chatbot_20251112.img.gz)
+[whisplay_chatbot_20251112.img.gz](https://img-storage.pisugar.uk/whisplay_chatbot_20251112.img.gz)
 
 ```
 SSH 
