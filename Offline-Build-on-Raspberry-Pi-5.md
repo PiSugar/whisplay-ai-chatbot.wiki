@@ -14,7 +14,7 @@ This project can run completely offline on the Pi 5. You can follow the video tu
 ## Prebuild Image
 
 Click here to download the image:
-[whisplay_chatbot_offline_20251106.img.gz](https://dash.cloudflare.com/e9bcbf9b0db4fa94f50f62b36c37af80/r2/default/buckets/pisugar-image/objects/whisplay_chatbot_offline_20251106.img.gz/details)
+[whisplay_chatbot_offline_20251106.img.gz](https://image.pisugar.uk/whisplay_chatbot_offline_20251106.img.gz)
 
 ```
 SSH 
