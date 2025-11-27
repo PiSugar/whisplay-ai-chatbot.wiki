@@ -29,7 +29,7 @@ user: admin
 password: admin
 ```
 
-Note: The image may not auto-expand. It is recommended to manually expand the image to the actual size of the SD card when you log in via SSH for the first time.
+**Note**: The image may not auto-expand. It is recommended to manually expand the image to the actual size of the SD card when you log in via SSH for the first time.
 
 - `sudo raspi-config`
 - select `Advanced Options`
