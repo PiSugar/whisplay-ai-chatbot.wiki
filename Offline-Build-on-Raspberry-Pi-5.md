@@ -13,8 +13,7 @@ This project can run completely offline on the Pi 5. You can follow the video tu
 
 ## Prebuild Image
 
-Click here to download the image:
-[whisplay_chatbot_offline_20251106.img.gz](https://img-storage.pisugar.uk/whisplay_chatbot_offline_20251106.img.gz)
+Click [Here](https://img-storage.pisugar.uk/whisplay-offline-20251106.img.gz) to download the image.
 
 Remember to **extract** the `.gz` file into an `.img` file before flashing it.
 
@@ -36,10 +35,10 @@ sudo raspi-config --expand-rootfs
 sudo reboot
 ```
 
-This image is based on the latest version of the Raspberry Pi OS (Debian Trixie with the Raspberry Pi Desktop 64-bit, 2025-10-01) and comes pre-installed with the following software:
+This image is based on the latest version of the Raspberry Pi OS (Debian Trixie with the Raspberry Pi Desktop 64-bit, 2025-12-24) and comes pre-installed with the following software:
 
 * [Whisper](https://github.com/openai/whisper) (speech recognition, speech-to-text)
-* [Ollama](https://github.com/ollama/ollama) (ollama verion: 0.12.10, default model: qwen3:1.7b)
+* [Ollama](https://github.com/ollama/ollama) (ollama verion: 0.13.0, with model: qwen3:1.7b)
 * [Piper](https://github.com/OHF-Voice/piper1-gpl) (speech synthesis, text-to-speech)
 * [Whisplay HAT Driver](https://github.com/PiSugar/Whisplay) (driver for the soundcard and screen)
 * [whisplay-ai-chatbot](https://github.com/PiSugar/whisplay-ai-chatbot) (this project, v1.0)
