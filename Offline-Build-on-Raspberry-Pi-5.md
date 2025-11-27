@@ -16,6 +16,8 @@ This project can run completely offline on the Pi 5. You can follow the video tu
 Click here to download the image:
 [whisplay_chatbot_offline_20251106.img.gz](https://img-storage.pisugar.uk/whisplay_chatbot_offline_20251106.img.gz)
 
+Remember to **extract** the `.gz` file into an `.img` file before flashing it.
+
 ```
 SSH 
 user: pi
@@ -27,6 +29,12 @@ user: admin
 password: admin
 ```
 
+Note: The image may not auto-expand. It is recommended to manually expand the image to the actual size of the SD card when you log in via SSH for the first time.
+
+- `sudo raspi-config`
+- select `Advanced Options`
+- select `Expand File System` 
+- reboot the pi
 
 This image is based on the latest version of the Raspberry Pi OS (Debian Trixie with the Raspberry Pi Desktop 64-bit, 2025-10-01) and comes pre-installed with the following software:
 
