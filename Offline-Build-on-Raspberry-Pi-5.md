@@ -13,7 +13,7 @@ This project can run completely offline on the Pi 5. You can follow the video tu
 
 ## Prebuild Image
 
-Click [Here](https://img-storage.pisugar.uk/whisplay-offline-20251106.img.gz) to download the image.
+Click Here: [whisplay-offline-20251128.img.gz](https://img-storage.pisugar.uk/whisplay-offline-20251128.img.gz) to download the image.
 
 Remember to **extract** the `.gz` file into an `.img` file before flashing it.
 
@@ -41,7 +41,7 @@ This image is based on the latest version of the Raspberry Pi OS (Debian Trixie 
 * [Ollama](https://github.com/ollama/ollama) (ollama verion: 0.13.0, with model: qwen3:1.7b)
 * [Piper](https://github.com/OHF-Voice/piper1-gpl) (speech synthesis, text-to-speech)
 * [Whisplay HAT Driver](https://github.com/PiSugar/Whisplay) (driver for the soundcard and screen)
-* [whisplay-ai-chatbot](https://github.com/PiSugar/whisplay-ai-chatbot) (this project, v1.0)
+* [whisplay-ai-chatbot](https://github.com/PiSugar/whisplay-ai-chatbot) (this project, v1.2.1)
 * [pisugar-power-manager](https://github.com/PiSugar/pisugar-power-manager-rs) (for displaying battery level)
 * [sugar-wifi-conf](https://github.com/PiSugar/sugar-wifi-conf) (config Wi-Fi through BLE)
 
