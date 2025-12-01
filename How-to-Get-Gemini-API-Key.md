@@ -1,4 +1,4 @@
-### To get a Gemini API key:
+### To get a Gemini API key
 
 1. Sign in to Google Cloud Console: https://console.cloud.google.com/
 2. Create or select a project: use the project dropdown → New Project (or choose an existing project).
