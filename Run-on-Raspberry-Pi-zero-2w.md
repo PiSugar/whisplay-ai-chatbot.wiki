@@ -13,7 +13,7 @@ You can follow the video tutorial to install it step by step, or simply download
 ## Prebuild Image
 
 Click here to download the image:
-[whisplay_chatbot_20251112.img.gz](https://img-storage.pisugar.uk/whisplay_chatbot_20251112.img.gz)
+[whisplay-zero-20251214.img.gz](https://img-storage.pisugar.uk/whisplay-zero-20251214.img.gz)
 
 Remember to **extract** the `.gz` file into an `.img` file before flashing it.
 
@@ -35,7 +35,7 @@ sudo raspi-config --expand-rootfs
 sudo reboot
 ```
 
-This image is based on the latest version of the Raspberry Pi OS (Debian Trixie with the Raspberry Pi Desktop 64-bit, 2025-10-01) and comes pre-installed with the following software:
+This image is based on the latest version of the Raspberry Pi OS (Debian Trixie with the Raspberry Pi Desktop 64-bit, 2025-12-04) and comes pre-installed with the following software:
 
 * [Whisplay HAT Driver](https://github.com/PiSugar/Whisplay) (driver for the soundcard and screen)
 * [whisplay-ai-chatbot](https://github.com/PiSugar/whisplay-ai-chatbot) (this project, v1.0)
