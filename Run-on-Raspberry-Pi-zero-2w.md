@@ -13,7 +13,7 @@ You can follow the video tutorial to install it step by step, or simply download
 ## Prebuild Image
 
 Click here to download the image:
-[whisplay-zero-20251214.img.gz](https://img-storage.pisugar.uk/whisplay-zero-20251214.img.gz)
+[whisplay-zero-20251215.img.gz](https://img-storage.pisugar.uk/whisplay-zero-20251215.img.gz)
 
 Remember to **extract** the `.gz` file into an `.img` file before flashing it.
 
