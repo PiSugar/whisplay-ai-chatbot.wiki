@@ -50,6 +50,10 @@ To connect the Pi via Wi-Fi for further configuration, you can download the [PiS
 
 <img width="300" height="300" alt="app_qrcode" src="https://github.com/user-attachments/assets/e1e21025-a582-442a-b700-4c18569067fd" />
 
+If you have problems using the app, there's a web version, check out this link: https://www.pisugar.net/sugar-wifi-conf
+
+You can use the web version on android / chrome browsers.
+
 Use the "Wifi Config" feature to discover nearby devices, connect to your Raspberry Pi, and configure the Wi-Fi SSID and password. After a short wait, you will be able to see the Raspberry Pi's local network IP.
 
 The project folder is located at `~/whisplay-ai-chatbot`. You can edit the `.env` file within the folder to configure the settings.
