@@ -55,6 +55,8 @@ If you need to connect to Wi-Fi for further configuration, you can download the 
 
 Use the "Wifi Config" feature to discover nearby devices, connect to your Raspberry Pi, and configure the Wi-Fi SSID and password. After a short wait, you will be able to see the Raspberry Pi's local network IP.
 
+- If you have problems using the app, there's a web version, check out this link: https://www.pisugar.net/sugar-wifi-conf You can use the web version on android / chrome browsers.
+
 The project folder is located at `~/whisplay-ai-chatbot`. You can edit the `.env` file within the folder to configure the settings.
 
 After modifying the configuration, you need to restart the service by running the following command:
