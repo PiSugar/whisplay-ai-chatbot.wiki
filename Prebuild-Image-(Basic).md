@@ -1,6 +1,6 @@
 You can follow the video tutorial to install it step by step, or simply download the pre-built image and use it by inserting it into your Raspberry Pi zero 2w.
 
-## Hardware Requirement
+## Recommend Hardware
 
 * Raspberry Pi zero 2W
 * tf card (recommend 16GB or more)
