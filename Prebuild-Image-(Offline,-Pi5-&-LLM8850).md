@@ -40,7 +40,7 @@ sudo reboot
 This image is based on the latest version of the Raspberry Pi OS (Debian Trixie with the Raspberry Pi Desktop 64-bit, 2025-12-24) and comes pre-installed with the following software:
 
 * [LLM8850 Driver](https://docs.m5stack.com/en/guide/ai_accelerator/llm-8850/m5_llm_8850_software_install)
-* [Qwen3](https://huggingface.co/AXERA-TECH/Qwen3-1.7B)
+* [Qwen3](https://huggingface.co/AXERA-TECH/Qwen3-1.7B) (adapted to LLM8850)
 * [whisper.axcl](https://github.com/PiSugar/whisper.axcl) (with whisper-small-model)
 * [melotts.axcl](https://github.com/PiSugar/melotts.axcl) (speech synthesis, text-to-speech, with English model, british accent)
 * [Whisplay HAT Driver](https://github.com/PiSugar/Whisplay) (driver for the soundcard and screen)
