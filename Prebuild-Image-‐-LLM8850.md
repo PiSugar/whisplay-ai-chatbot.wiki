@@ -15,7 +15,7 @@ This project can run completely offline on the Pi 5 with LLM8850. You can follow
 
 ## Prebuild Image
 
-Click Here: [whisplay-offline-llm8850-20260104.img.gz](https://img-storage.pisugar.uk/whisplay-offline-llm8850-20260104.img.gz) to download the image.
+Click Here: [whisplay-offline-llm8850-20260104.img.gz](https://img-storage.pisugar.uk/whisplay-offline-llm8850-20260104.img.gz) (9.9G) to download the image.
 
 Remember to **extract** the `.gz` file into an `.img` file before flashing it.
 
