@@ -13,7 +13,7 @@ You can follow the video tutorial to install it step by step, or simply download
 ## Prebuild Image
 
 Click here to download the image:
-[whisplay-basic-20260104.img.gz](https://img-storage.pisugar.uk/whisplay-basic-20260104.img.gz)
+[whisplay-basic-20260107.img.gz](https://img-storage.pisugar.uk/whisplay-basic-20260107.img.gz)
 
 Remember to **extract** the `.gz` file into an `.img` file before flashing it.
 
