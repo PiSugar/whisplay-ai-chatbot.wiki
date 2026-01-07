@@ -13,7 +13,7 @@ This project can run completely offline on the Pi 5. You can follow the video tu
 
 ## Prebuild Image
 
-Click Here: [whisplay-offline-20251106.img.gz](https://img-storage.pisugar.uk/whisplay-offline-20251106.img.gz) to download the image.
+Click Here: [whisplay-offline-20260106.img.gz](https://img-storage.pisugar.uk/whisplay-offline-20260106.img.gz) to download the image.
 
 Remember to **extract** the `.gz` file into an `.img` file before flashing it.
 
