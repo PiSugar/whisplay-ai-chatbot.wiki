@@ -13,7 +13,7 @@ This project can run completely offline on the Pi 5. You can follow the video tu
 
 ## Prebuild Image
 
-Click Here: [whisplay-offline-20260106.img.gz](https://img-storage.pisugar.uk/whisplay-offline-20260106.img.gz) to download the image.
+Click Here: [whisplay-offline-20260107.img.gz](https://img-storage.pisugar.uk/whisplay-offline-20260107.img.gz) to download the image.
 
 Remember to **extract** the `.gz` file into an `.img` file before flashing it.
 
@@ -37,13 +37,21 @@ sudo reboot
 
 This image is based on the latest version of the Raspberry Pi OS (Debian Trixie with the Raspberry Pi Desktop 64-bit, 2025-12-24) and comes pre-installed with the following software:
 
-* [Whisper](https://github.com/openai/whisper) (speech recognition, speech-to-text)
+* [Faster-Whisper](https://github.com/SYSTRAN/faster-whisper) (speech-to-text, running on a python server)
 * [Ollama](https://github.com/ollama/ollama) (ollama verion: 0.13.0, with model: qwen3:1.7b)
-* [Piper](https://github.com/OHF-Voice/piper1-gpl) (speech synthesis, text-to-speech)
+* [Piper](https://github.com/OHF-Voice/piper1-gpl) (text-to-speech, running with piper-http)
 * [Whisplay HAT Driver](https://github.com/PiSugar/Whisplay) (driver for the soundcard and screen)
-* [whisplay-ai-chatbot](https://github.com/PiSugar/whisplay-ai-chatbot) (this project, v1.2.1)
+* [whisplay-ai-chatbot](https://github.com/PiSugar/whisplay-ai-chatbot) (this project, v1.4.0)
 * [pisugar-power-manager](https://github.com/PiSugar/pisugar-power-manager-rs) (v2.3.2, for displaying battery level)
 * [sugar-wifi-conf](https://github.com/PiSugar/sugar-wifi-conf) (config Wi-Fi through BLE)
+
+## Important Update
+
+start from whisplay-ai-chatbot v1.4.0
+
+* **ASR**: switch from Whisper to Faster-whisper (with a python server), the average ASR processing time per sentence has been reduced from **7.9 seconds** to **1.3 seconds**.
+* **TTS**: use piper[http] as http server, the average TTS processing time per sentence has been reduced from **2 seconds** to **0.8 seconds**.
+* **LLM**: By sending a prompt in advance when the chatbot starts, the model is triggered to load and stay resident in memory, significantly improving the response speed of the first conversation.
 
 ## How To Use
 
