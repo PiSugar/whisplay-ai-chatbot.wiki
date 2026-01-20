@@ -48,8 +48,8 @@ FASTER_WHISPER_HOST=localhost
 
 FASTER_WHISPER_MODEL_SIZE_OR_PATH=/home/pi/.cache/huggingface/hub/models--Systran--faster-whisper-tiny/snapshots/d90ca5fe260221311c53c58e660288d3deb8d356
 
-# the default language is English, if you leave it empty, faster-whisper will try to detect the language automatically, but it will take more time.
+# the default language is en (English), if you leave it empty, faster-whisper will try to detect the language automatically, but it will take more time.
 
-# FASTER_WHISPER_LANGUAGE=en
+FASTER_WHISPER_LANGUAGE=en
 ```
 
