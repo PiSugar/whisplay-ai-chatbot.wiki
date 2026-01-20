@@ -18,7 +18,7 @@ After installation, you need to download the Whisper model (e.g., "tiny") to the
 echo "from faster_whisper import WhisperModel; model = WhisperModel('tiny', device='cpu'); print('Model downloaded.')" | python3
 ```
 
-After running the above command, the model files will be downloaded to folder like `~/.cache/huggingface/hub/models--Systran--faster-whisper-tiny/snapshots/d90ca5fe260221311c53c58e660288d3deb8d356`.
+After running the above command, the model files will be downloaded to folder like `/home/pi/.cache/huggingface/hub/models--Systran--faster-whisper-tiny/snapshots/d90ca5fe260221311c53c58e660288d3deb8d356`.
 
 **Important**: Since faster-whisper uses the HuggingFace model hub, it needs network access to check if there are updates to the model files at every boot. To make a completely offline setup, you need to use the local path to make sure the device runs locally without trying to access the internet.
 
@@ -46,7 +46,7 @@ FASTER_WHISPER_HOST=localhost
 # the default model size is tiny, you can also choose other model sizes: tiny, base, small, medium, large. (It will validate the model from huggingface if you just provide a size name)
 # Or you can specify a local model directory path if you want it fully offline. The path should contain the model files like: model.bin, config.json, etc.
 
-FASTER_WHISPER_MODEL_SIZE_OR_PATH=~/.cache/huggingface/hub/models--Systran--faster-whisper-tiny/snapshots/d90ca5fe260221311c53c58e660288d3deb8d356
+FASTER_WHISPER_MODEL_SIZE_OR_PATH=/home/pi/.cache/huggingface/hub/models--Systran--faster-whisper-tiny/snapshots/d90ca5fe260221311c53c58e660288d3deb8d356
 
 # the default language is English, if you leave it empty, faster-whisper will try to detect the language automatically, but it will take more time.
 
