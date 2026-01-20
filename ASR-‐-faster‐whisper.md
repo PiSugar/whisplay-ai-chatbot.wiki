@@ -26,7 +26,7 @@ There is a simple Python server script to expose the faster-whisper ASR model as
 
 If you are using a different device for ASR, you need to run the server script `python/speech-service/faster-whisper-server.py` on that device and make sure the AI Chatbot can access it over the network. 
 
-### Configure AI Chatbot to use faster-whisper
+### Configure Whisplay AI Chatbot to use faster-whisper
 
 `.env` file settings:
 
