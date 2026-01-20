@@ -1,4 +1,4 @@
-I've implemented a small Retrieval-Augmented Generation (RAG) system that combines a vector database with embedding models to provide context-aware responses. You can run this RAG system locally on Raspberry Pi 5.
+I've implemented a lightweight Retrieval-Augmented Generation (RAG) system that enhances responses with relevant context from your knowledge base. This system can run entirely on your Raspberry Pi 5, combining vector search with embedding models to deliver more accurate, context-aware answers.
 
 ## Prerequisites
 
