@@ -1,5 +1,3 @@
-# Integrate whisper-http Local Services
-
 To make whisper serving faster and more reliable, I have created a simple HTTP server wrapper around OpenAI's Whisper ASR model. The code can be found in the `python/speech-service/whisper-http-host.py`.
 
 To use the whisper-http ASR service with the Whisplay AI Chatbot, You need to setup whisper on your device first.
