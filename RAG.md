@@ -10,7 +10,7 @@ The vector database and embedding service can be provided by other alternatives 
 
 ## Memory Requirements
 
-The RAG system requires additional memory for running the embedding model and vector database. `Raspberry Pi 5 with 16GB RAM` is recommended for optimal performance.
+The RAG system requires additional memory for running the embedding model and vector database. `Raspberry Pi 5 with >=8GB RAM` is recommended for optimal performance.
 
 Use the latest ollama version to avoid this bug: [Ollama evicts previously loaded model, although system memory is suficient](https://github.com/ollama/ollama/issues/13227)
 
