@@ -39,7 +39,7 @@ You should hear the TTS audio in `test.wav`.
 aplay test.wav
 ```
 
-### Configure AI Chatbot to use piper-http
+### Configure Whisplay AI Chatbot to use piper-http
 
 `.env` file settings:
 
