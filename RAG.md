@@ -8,6 +8,12 @@ List of prerequisites to set up the RAG system:
 
 The vector database and embedding service can be provided by other alternatives as well, as long as they provide compatible APIs.
 
+## Memory Requirements
+
+The RAG system requires additional memory for running the embedding model and vector database. `Raspberry Pi 5 with 16GB RAM` is recommended for optimal performance.
+
+If you are using `Raspberry Pi 5 with 8GB RAM`, there is not enough memory to run both the embedding model and chat model at the same time. Ollama will spend more time to switch models in and out of memory, which may lead to slower response times.
+
 ## Installing Docker and Qdrant
 
 Follow the instructions in the [Docker installation guide](https://docs.docker.com/engine/install/debian/) to install Docker on your Raspberry Pi 5.
