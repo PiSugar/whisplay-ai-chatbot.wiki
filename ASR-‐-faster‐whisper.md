@@ -20,7 +20,7 @@ echo "from faster_whisper import WhisperModel; model = WhisperModel('tiny', devi
 
 After running the above command, the model files will be downloaded to folder like `~/.cache/huggingface/hub/models--Systran--faster-whisper-tiny/snapshots/d90ca5fe260221311c53c58e660288d3deb8d356`.
 
-Since faster-whisper uses the HuggingFace model hub, it needs network access to check if there are updates to the model files at every boot. To make a completely offline setup, you need to use the local path to make sure the device runs locally without trying to access the internet.
+**Important**: Since faster-whisper uses the HuggingFace model hub, it needs network access to check if there are updates to the model files at every boot. To make a completely offline setup, you need to use the local path to make sure the device runs locally without trying to access the internet.
 
 ### Python Server
 
