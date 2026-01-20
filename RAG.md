@@ -127,12 +127,11 @@ The workflow is as follows:
 2. The chatbot generates an embedding for the query using the "nomic-embed-text" model.
 3. The chatbot queries the Qdrant vector database to find relevant knowledge chunks based on the query embedding.
 4. If relevant knowledge is found (based on the knowledge score threshold, select the top relevant chunks), the chatbot includes the knowledge in the prompt to the LLM for generating a response.
+5. The LLM generates a response based on the user's query and the retrieved knowledge, and sends it back to the user.
+
 ```
 user: "What is Raspberry Pi 5?"
 system: "Answer based on the following knowledge: [retrieved knowledge chunks]"
-```
-5. The LLM generates a response based on the user's query and the retrieved knowledge, and sends it back to the user.
-```
 assistant: "Raspberry Pi 5 is the latest version of the popular single-board computer developed by the Raspberry Pi Foundation..."
 ```
 
