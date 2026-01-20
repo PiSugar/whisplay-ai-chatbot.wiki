@@ -12,7 +12,7 @@ The vector database and embedding service can be provided by other alternatives 
 
 The RAG system requires additional memory for running the embedding model and vector database. `Raspberry Pi 5 with 16GB RAM` is recommended for optimal performance.
 
-If you are using `Raspberry Pi 5 with 8GB RAM`, there is not enough memory to run both the chat model and the embedding model (`qwen3:1.7b` & `nomic-embed-text`) at the same time. Ollama will spend more time to switch models in and out of memory, which may lead to slower response times.
+Use the latest ollama version to avoid this bug: [Ollama evicts previously loaded model, although system memory is suficient](https://github.com/ollama/ollama/issues/13227)
 
 ## Installing Docker and Qdrant
 
