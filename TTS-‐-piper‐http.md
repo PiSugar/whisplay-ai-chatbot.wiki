@@ -21,7 +21,11 @@ python3 -m piper.download_voices en_US-amy-medium
 
 The model path will be saved in piper's web server, so you don't need to specify the model path in the chatbot configuration.
 
-### Run piper HTTP server
+### Test piper HTTP server
+
+If you set piper-http as your TTS_SERVER in the `.env` file, the chatbot program will start the piper HTTP server automatically when you start the chatbot.
+
+These commands are just for testing the piper HTTP server to make sure everything is working fine.
 
 ```bash
 python3 -m piper.http_server -m en_US-amy-medium -p 8805
