@@ -26,7 +26,7 @@ There is a simple Python server script to expose the Whisper ASR model as a loca
 
 If you are using a different device for ASR, you need to run the server script `python/speech-service/whisper-http-host.py` on that device and make sure the AI Chatbot can access it over the network.
 
-### Configure AI Chatbot to use whisper-http
+### Configure Whisplay AI Chatbot to use whisper-http
 
 `.env` file settings:
 
