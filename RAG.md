@@ -119,7 +119,6 @@ Raspberry Pi 5 is the latest version of the popular single-board computer develo
 ```
 
 When a user asks about "Raspberry Pi 5", the RAG system will retrieve the relevant knowledge chunk from the Qdrant database and include it in the prompt to the LLM for generating a response.
-```
 
 The workflow is as follows:
 
