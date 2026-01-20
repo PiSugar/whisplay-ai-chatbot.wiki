@@ -1,5 +1,3 @@
-# Integrate faster-whisper Local Services
-
 Faster-whisper is a fast implementation of OpenAI's Whisper ASR model, using CTranslate2 for acceleration. More details can be found in the [faster-whisper GitHub repository](https://github.com/SYSTRAN/faster-whisper)
 
 This section explains how to set up and integrate the faster-whisper as a local ASR service with the Whisplay AI Chatbot.
