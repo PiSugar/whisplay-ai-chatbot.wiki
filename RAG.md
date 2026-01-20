@@ -106,7 +106,7 @@ bash index_knowledge.sh
 
 The script will read the documents in the `knowledge` folder, generate embeddings using the "nomic-embed-text" model, and store them in a Qdrant collection named `whisplay_knowledge`.
 
-The text documents will be split into smaller chunks (~600 characters each) for better retrieval performance.
+The text documents will be split into smaller chunks (~500 characters each) for better retrieval performance.
 
 ## Using RAG in Whisplay AI Chatbot
 
