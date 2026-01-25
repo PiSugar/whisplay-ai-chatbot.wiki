@@ -40,9 +40,16 @@ services:
     restart: unless-stopped
 ```
 
+Change Rpi OS Page size:
+
+Append `kernel=kernel8.img` to `/boot/firmware/config.txt` and reboot; this changes the kernel page size to 4k. fluent-bit should be able to run without issues afterwards.
+
+More Detail: https://github.com/fluent/fluent-bit/issues/9730#issuecomment-2705240923
+
 Start the Qdrant container:
 
 ```bash
+cd ~/qdrant
 docker-compose up -d
 ```
 
