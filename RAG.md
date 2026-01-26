@@ -18,14 +18,14 @@ Use the latest ollama version to avoid this bug: [Ollama evicts previously loade
 
 Follow the instructions in the [Docker installation guide](https://docs.docker.com/engine/install/debian/) to install Docker on your Raspberry Pi 5.
 
-After installing Docker, create a folder for Qdrant container:
+#### After installing Docker, create a folder for Qdrant container:
 
 ```bash
 mkdir -p ~/qdrant
 cd ~/qdrant
 ```
 
-Create a `docker-compose.yml` file with the following content:
+#### Create a `docker-compose.yml` file with the following content:
 
 ```yaml
 version: '3.8'
@@ -40,13 +40,13 @@ services:
     restart: unless-stopped
 ```
 
-Change Rpi OS Page size:
+#### Change Rpi OS Page size:
 
 Append `kernel=kernel8.img` to `/boot/firmware/config.txt` and reboot; this changes the kernel page size to 4k. fluent-bit should be able to run without issues afterwards.
 
 More Detail: https://github.com/fluent/fluent-bit/issues/9730#issuecomment-2705240923
 
-Start the Qdrant container:
+#### Start the Qdrant container:
 
 ```bash
 cd ~/qdrant
