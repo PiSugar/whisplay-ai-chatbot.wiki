@@ -50,7 +50,7 @@ Start the Qdrant container:
 
 ```bash
 cd ~/qdrant
-docker-compose up -d
+docker compose up -d
 ```
 
 Check if Qdrant is running:
