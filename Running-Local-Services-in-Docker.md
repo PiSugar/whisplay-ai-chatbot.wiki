@@ -26,7 +26,11 @@ cd whisplay-ai-chatbot
 ```bash
 cd docker
 
-# if you need to change model for faster-whisper or piper, edit the docker-compose.yml file accordingly before building the containers
+# if you need to change model for faster-whisper or piper,
+# edit the docker-compose.yml file accordingly before building the containers.
+
+# if you have trouble accessing huggingface.io,
+# you can use proxy settings in the docker-compose.yml file to set up a proxy for the model downloads.
 docker compose build
 
 # After building the containers, start the services:
