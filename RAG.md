@@ -18,6 +18,14 @@ Use the latest ollama version to avoid this bug: [Ollama evicts previously loade
 
 Follow the instructions in the [Docker installation guide](https://docs.docker.com/engine/install/debian/) to install Docker on your Raspberry Pi 5.
 
+After installing Docker, you need to add your user to the `docker` group, assuming your username is `pi`:
+
+```bash
+sudo usermod -aG docker pi
+```
+
+Log out and log back in for the group change to take effect.
+
 #### After installing Docker, create a folder for Qdrant container:
 
 ```bash
