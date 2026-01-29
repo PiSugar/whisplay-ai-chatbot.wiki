@@ -1,4 +1,4 @@
-You can use Docker to containerize and deploy ASR, LLM, and TTS services on your laptop or devices like the Pi5. Then, install the chatbot on a smaller device (such as the Pi Zero 2W) and connect these services over your local network. 
+You can use Docker to containerize and deploy ASR, LLM, and TTS services on your laptop or devices like the Pi5. Then, install the chatbot on a smaller device (such as the Pi Zero 2W) and connect these services over your local network.
 
 This way, you can run whisplay-ai-chatbot locally without relying on external API services.
 
@@ -86,3 +86,7 @@ sudo systemctl restart chatbot.service
 ```
 
 Enjoy your local whisplay-ai-chatbot setup!
+
+## Changing whisper or piper models
+
+If you want to change the models used in faster-whisper or piper-http, you need to edit the `docker-compose.yml` file in the `docker` directory and rebuild the containers.
