@@ -13,7 +13,7 @@ You can follow the video tutorial to install it step by step, or simply download
 ## Prebuild Image
 
 Click here to download the image:
-[whisplay-basic-20260107.img.gz](https://img-storage.pisugar.uk/whisplay-basic-20260107.img.gz)
+[whisplay-basic-20260131.img](https://img-storage.pisugar.uk/whisplay-basic-20260131.img)
 
 Remember to **extract** the `.gz` file into an `.img` file before flashing it.
 
@@ -38,7 +38,7 @@ sudo reboot
 This image is based on the latest version of the Raspberry Pi OS (Debian Trixie with the Raspberry Pi Desktop 64-bit, 2025-12-04) and comes pre-installed with the following software:
 
 * [Whisplay HAT Driver](https://github.com/PiSugar/Whisplay) (driver for the soundcard and screen)
-* [whisplay-ai-chatbot](https://github.com/PiSugar/whisplay-ai-chatbot) (this project, v1.2.2)
+* [whisplay-ai-chatbot](https://github.com/PiSugar/whisplay-ai-chatbot) (this project, v1.5.1)
 * [pisugar-power-manager](https://github.com/PiSugar/pisugar-power-manager-rs) (for displaying battery level, v2.3.2)
 * [sugar-wifi-conf](https://github.com/PiSugar/sugar-wifi-conf) (config Wi-Fi through BLE)
 
