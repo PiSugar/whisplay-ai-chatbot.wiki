@@ -8,7 +8,8 @@ You can install using pip:
 
 ```bash
 # if you have piper installed before, skip this line
-pip install -U piper-tts --break-system-packages
+# the latest piper version 1.4.0 is not working. I'm using 1.3.0 here.
+pip install -U piper-tts==1.3.0 --break-system-packages
 
 pip install -U piper-tts[http] --break-system-packages
 
