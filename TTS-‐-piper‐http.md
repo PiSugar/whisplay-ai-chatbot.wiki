@@ -28,7 +28,7 @@ If you set piper-http as your TTS_SERVER in the `.env` file, the chatbot program
 These commands are just for testing the piper HTTP server to make sure everything is working fine.
 
 ```bash
-python3 -m piper.http_server -m en_US-amy-medium -p 8805
+python3 -m piper.http_server -m en_US-amy-medium --port 8805
 ```
 
 use another terminal to test the server:
