@@ -7,7 +7,11 @@ More details can be found in the [piper-tts GitHub repository](https://github.co
 You can install using pip:
 
 ```bash
-pip install -U piper-tts piper-tts[http] --break-system-packages
+# if you have piper installed before, skip this line
+pip install -U piper-tts --break-system-packages
+
+pip install -U piper-tts[http] --break-system-packages
+
 ```
 
 Download a voice, for example, the "en_US-amy-medium" voice:
