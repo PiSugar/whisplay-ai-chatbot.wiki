@@ -21,6 +21,18 @@ LLM_SERVER=whisplay-im
 
 Normally, you only need to set the `LLM_SERVER` to `whisplay-im` and configure the `WHISPLAY_IM_TOKEN`. The other parameters have default values that should work in most cases. Make sure to set the same token in both the chatbot configuration and OpenClaw configuration for them to communicate successfully.
 
+### Test the connection
+
+You can use the following command to test the connection between the chatbot and OpenClaw by sending a test message. Replace `<token>` with the actual token you set in the configuration, and `<device-host>` with the IP address or hostname of the machine running the chatbot.
+
+```bash
+curl -X POST \
+  -H "Authorization: Bearer <token>" \
+  -H "Content-Type: application/json" \
+  -d '{"reply":"Hello from OpenClaw","emoji":"🦞"}' \
+  http://<device-host>:18888/whisplay-im/send
+```
+
 ### Install Plugin to use Whisplay IM in OpenClaw
 
 Clone the whisplay-im-openclaw-plugin for OpenClaw:
@@ -28,7 +40,6 @@ Clone the whisplay-im-openclaw-plugin for OpenClaw:
 ```bash
 cd
 git clone https://github.com/JdaieLin/whisplay-im-openclaw-plugin
-
 ```
 
 Install the plugin following the instructions in the plugin repository. You will need to set the same token in the plugin configuration as you set in the chatbot configuration.
@@ -43,6 +54,7 @@ In OpenClaw, you can create a new channel that uses the Whisplay IM plugin. Set 
 
 After setting up the channel, you can start sending messages from OpenClaw to the chatbot and receive responses. Try talking to OpenClaw using the chatbot device, and check the OpenClaw's log to see the incoming messages and responses.
 
+In the chatbot log, you should see the poll requests from OpenClaw. If you don't see any poll requests, check the network connectivity between the chatbot and OpenClaw, and make sure the plugin is installed and configured correctly in OpenClaw.
 
 
 
