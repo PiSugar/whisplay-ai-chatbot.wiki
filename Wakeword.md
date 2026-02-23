@@ -10,10 +10,40 @@ Whisplay Chatbot use the openwakeword Python package >= 0.6.0, you can install i
 pip install openwakeword --break-system-packages
 ```
 
-The official Raspberry Pi OS image may have an older version of openwakeword, so you may need to upgrade it to the latest version using the command above.
+**Note:** The official Raspberry Pi OS image may have an older version of openwakeword(0.4.0), also the python version 3.12 is too new for the openwakeword 0.6.0, so you need to setup a virtual environment with python 3.11 to install the compatible openwakeword version:
 
+install pyenv and python 3.11:
 ```bash
-pip install openwakeword==0.6.0 --break-system-packages --no-deps
+sudo apt update
+sudo apt install -y build-essential make gcc \
+libssl-dev zlib1g-dev libbz2-dev libreadline-dev \
+libsqlite3-dev curl llvm libncursesw5-dev xz-utils \
+tk-dev libxml2-dev libxmlsec1-dev libffi-dev liblzma-dev git
+
+curl https://pyenv.run | bash
+```
+
+Add pyenv to `~/.bashrc` profile:
+```bash
+export PATH="$HOME/.pyenv/bin:$PATH"
+eval "$(pyenv init -)"
+eval "$(pyenv virtualenv-init -)"
+```
+
+Install python 3.11 and create a virtual environment:
+```bash
+source ~/.bashrc
+pyenv install 3.11.0
+pyenv virtualenv 3.11.0 python311
+pyenv activate python311
+```
+
+You will find the python path of the virtual environment, it should be something like `~/.pyenv/versions/python311/bin/python`, you can later set this path in the `.env` file to let Whisplay use this python environment to run the openwakeword.
+
+Then you can install the compatible openwakeword version in the virtual environment:
+```bash
+pip install openwakeword
+pip install "numpy<2"
 ```
 
 ### download wake word models
@@ -32,6 +62,8 @@ python -c "import openwakeword.utils as u; u.download_models()"
 ## Wake word
 # enable wake word detection. This feature depends on the openwakeword, you need to install the openwakeword 0.6.0 or above and set up the wake word models correctly for it to work.
 WAKE_WORD_ENABLED=true
+# if you have setup virtual environment for the wake word python script, you can specify the python binary path here, otherwise it will use "python3" by default
+# WAKE_WORD_PYTHON_PATH=/home/pi/.pyenv/versions/python311/bin/python
 # Wake word names (comma-separated) or custom model paths (comma-separated)
 WAKE_WORDS=hey_jarvis
 # WAKE_WORD_MODEL_PATHS=/path/to/custom.tflite
