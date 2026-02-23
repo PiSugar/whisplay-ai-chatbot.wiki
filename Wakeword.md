@@ -1,6 +1,6 @@
 You can use openwakeword to trigger the chatbot with a wake word. This allows you to interact with the chatbot hands-free, making it more convenient to use in various scenarios.
 
-More details can be found in the [openwakeword GitHub repository](https://https://github.com/dscripka/openWakeWord)
+More details can be found in the [openwakeword GitHub repository](https://github.com/dscripka/openWakeWord)
 
 ### Install openwakeword
 
