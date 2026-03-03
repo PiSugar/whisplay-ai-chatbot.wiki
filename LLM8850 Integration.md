@@ -141,9 +141,104 @@ sudo bash startup.sh
 
 After setting up the service, you can set the `LLM8850_LLM_HOST` variable in the `.env` file to point to your LLM8850 Qwen3 LLM service.
 
+### LLM8850 Qwen3-VL:2b (Multimodal Vision Language Model)
+
+Qwen3-VL:2b is a multimodal variant of Qwen3 that supports image input in addition to text. It allows you to capture an image with the Pi Camera (or any connected camera) and have the model describe, analyze, or answer questions about it during the conversation.
+
+Because the Qwen3-VL service on LLM8850 exposes an **OpenAI-compatible API**, it is configured through the `openai` LLM server in Whisplay rather than the custom `llm8850` server used by Qwen3-1.7b.
+
+#### Setting Up the Qwen3-VL:2b Service on LLM8850
+
+Follow the official [AXERA Qwen3-VL documentation](https://huggingface.co/AXERA-TECH/Qwen3-VL-2B-Instruct-GPTQ-Int4) to build and deploy the model on your LLM8850. The service will expose an OpenAI-compatible endpoint, typically on port `8000` (same machine as Whisplay).
+
+```bash
+cd
+git clone https://huggingface.co/AXERA-TECH/Qwen3-VL-2B-Instruct-GPTQ-Int4
+cd Qwen3-VL-2B-Instruct-GPTQ-Int4
+sudo chmod +x main_api_axcl_aarch64_api run_axcl_aarch64_api.sh
+```
+
+Similar to the Qwen3-1.7b setup, you can create a `startup.sh` script for Qwen3-VL:2b:
+
+```bash
+#!/bin/bash
+
+# set the serve.sh as systemctl service
+
+echo "Setting up startup service..."
+
+# Create the service file
+WORKDIR=$(pwd)
+SERVICE_NAME="qwen3-vl"
+SERVICE_FILE="/etc/systemd/system/$SERVICE_NAME.service"
+
+echo "[Service]
+Environment="PATH=/usr/local/bin:/usr/bin:/bin:/home/pi/.local/bin"
+[Unit]
+Description=Qwen3 VL Service
+After=network.target
+[Service]
+User=pi
+Type=simple
+WorkingDirectory=$WORKDIR
+ExecStart=bash $WORKDIR/run_axcl_aarch64_api.sh
+Restart=on-failure
+LogLevel=info
+StandardOutput=append:$WORKDIR/server.log
+StandardError=append:$WORKDIR/server-err.log
+
+[Install]
+WantedBy=multi-user.target" | sudo tee $SERVICE_FILE
+
+# Reload systemd to recognize the new service
+sudo systemctl daemon-reload
+sudo systemctl enable $SERVICE_NAME.service
+sudo systemctl start $SERVICE_NAME.service
+```
+
+> **Note:** The exact flags and model paths depend on the specific AXERA release. Check the README of the official Qwen3-VL AXERA project for the correct arguments.
+
+#### Configure Whisplay for Qwen3-VL:2b
+
+Set `LLM_SERVER=openai` and point the OpenAI base URL to your LLM8850 service:
+
+```bash
+LLM_SERVER=openai
+
+## OpenAI
+# if you are using openai as ASR、TTS or LLM server, please set the following environment variables
+OPENAI_API_KEY=openai_api_key
+# the default model is gpt-4o, you can also choose other models
+OPENAI_LLM_MODEL=AXERA-TECH/Qwen3-VL-2B-Instruct-GPTQ-Int4
+# if you are using other openai compatible api server, please set the following environment variables
+OPENAI_API_BASE_URL=http://127.0.0.1:8000/v1
+# enable or disable tool calling for OpenAI-compatible servers, default is true. If the model does not support tools, please set it to false to avoid 400 error.
+OPENAI_ENABLE_TOOLS=false
+# for some openai compatible servers like llm8850 qwen3-vl, this should be set to true. (Probably a bug of axcl_api)
+OPENAI_USE_SINGLE_MESSAGE_PAYLOAD=true
+```
+
+#### Enable Image Input in Chat
+
+To allow the LLM to see images captured by the camera during the conversation, enable the following options:
+
+```bash
+# Enable the Pi Camera (double-click the button in idle state to capture)
+ENABLE_CAMERA=true
+
+# Pass the captured image to the LLM in the next chat turn
+USE_CAPTURED_IMAGE_IN_CHAT=true
+```
+
+With both flags set, pressing the button twice while idle will capture a photo. The next message you speak will include the captured image in the prompt sent to Qwen3-VL:2b, and the model will be able to describe or reason about it.
+
+---
+
 ### Environment Configuration
 
-After setting up the three services above, you need to configure the environment variables in the `.env` file.
+After setting up the services above, configure the environment variables in the `.env` file.
+
+**Option 1 — Qwen3-1.7b (text-only, custom LLM8850 API):**
 
 ```
 ASR_SERVER=llm8850whisper
@@ -157,6 +252,28 @@ LLM8850_WHISPER_HOST=http://localhost:8801
 LLM8850_MELOTTS_HOST=http://localhost:8802
 ```
 
+**Option 2 — Qwen3-VL:2b (multimodal, OpenAI-compatible API, camera image in chat):**
+
+```
+ASR_SERVER=llm8850whisper
+LLM_SERVER=openai
+TTS_SERVER=llm8850melotts
+
+OPENAI_API_KEY=placeholder
+OPENAI_API_BASE_URL=http://localhost:8000/v1
+OPENAI_LLM_MODEL=qwen3-vl:2b
+OPENAI_USE_SINGLE_MESSAGE_PAYLOAD=true
+OPENAI_ENABLE_TOOLS=false
+
+LLM8850_WHISPER_HOST=http://localhost:8801
+LLM8850_MELOTTS_HOST=http://localhost:8802
+
+ENABLE_CAMERA=true
+USE_CAPTURED_IMAGE_IN_CHAT=true
+```
+
 ### Note
 
 The services need some time to initialize when system boots up. Even when the screen shows that the chatbot is ready, the LLM8850 services may not be ready yet. So please wait for a while (about one minute) after system startup before talking to the chatbot.
+
+> The memory is limited on LLM8850, you can only run either Qwen3-1.7b or Qwen3-VL:2b, not both at the same time. Make sure to stop the service of one model before starting the other.
