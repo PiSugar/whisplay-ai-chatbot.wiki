@@ -13,6 +13,8 @@ pip install -U faster-whisper --break-system-packages
 After installation, you need to download the Whisper model (e.g., "tiny") to the cache directory.
 
 ```bash
+# If you have problem accessing huggingface.io, you can set up a mirror before running the command, for example:
+# export HF_ENDPOINT=https://hf-mirror.com
 echo "from faster_whisper import WhisperModel; model = WhisperModel('tiny', device='cpu'); print('Model downloaded.')" | python3
 ```
 
