@@ -24,7 +24,7 @@ cd ~/piper
 python3 -m piper.download_voices en_US-amy-medium
 ```
 
-The model path will be saved in piper's web server, so you don't need to specify the model path in the chatbot configuration.
+The model will be downloaded to `/home/pi/piper` in this case.
 
 ### Test piper HTTP server
 
