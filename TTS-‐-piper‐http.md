@@ -64,7 +64,7 @@ TTS_SERVER=piper-http
 
 # specify the voice model to use, you should download it beforehand, use this command to download a model: `python3 -m piper.download_voices en_US-amy-medium`
 
-PIPER_HTTP_MODEL=en_US-amy-medium
+PIPER_HTTP_MODEL=/home/pi/piper/en_US-amy-medium
 
 # specify the speech speed, default is 1. The larger the value, the slower the speech.
 
