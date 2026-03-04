@@ -4,8 +4,6 @@
 
 **Source code:** [https://github.com/PiSugar/whisplay-ai-chatbot](https://github.com/PiSugar/whisplay-ai-chatbot)
 
----
-
 ## Recommended Hardware
 
 | Component | Description |
@@ -15,7 +13,6 @@
 | PiSugar 3 | Optional mobile power supply |
 | TF / microSD card | 32 GB or larger recommended |
 
----
 
 ## Quick Start — Pre-built Images
 
@@ -25,7 +22,6 @@ The fastest way to get started is to flash a pre-built image onto your SD card:
 - [Pre-built Image — LLM8850](Prebuild-Image-‐-LLM8850) — Includes local LLM acceleration via LLM8850
 - [Pre-built Image — Pi 5 Offline](Prebuild-Image-‐-Pi5-Offline) — Fully offline setup for Raspberry Pi 5
 
----
 
 ## Feature Overview & Navigation
 
@@ -70,7 +66,6 @@ The fastest way to get started is to flash a pre-built image onto your SD card:
 | [Connect to OpenClaw](Connect-to-OpenClaw) | Use the chatbot as an IM client connected to OpenClaw |
 | [Run Local Services in Docker](Run-Local-Services-in-Docker) | Run dependencies (e.g., faster-whisper, ollama, piper) in Docker containers |
 
----
 
 ## Basic Architecture Overview
 
@@ -91,8 +86,6 @@ Wake Word Detection / Button ──(triggered)──▶  ASR (Speech-to-Text)
 ```
 
 Each stage is modular and configurable via a `.env` file. You can mix local and cloud-based services for each component.
-
----
 
 ## Youtube Tutorial
 
