@@ -4,6 +4,14 @@ More details can be found in the [Supertonic GitHub repository](https://github.c
 
 ### Install Supertonic
 
+Before cloning the repository, make sure you have git lfs (Large File Storage) installed on your system, as the Supertonic assets include large model files that require git lfs to download properly.
+
+```bash
+sudo apt-get update
+sudo apt-get install git-lfs
+git lfs install
+```
+
 Whisplay Chatbot uses the node runtime to run Supertonic, all you need is to pull the supertonic assets repository:
 
 ```bash
