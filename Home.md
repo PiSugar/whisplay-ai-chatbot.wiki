@@ -39,12 +39,18 @@ The fastest way to get started is to flash a pre-built image onto your SD card:
 |---|---|
 | [Wake Word (openWakeWord)](Wakeword) | Hands-free trigger using openWakeWord |
 
+### Hardware Accelerators
+
+| Page | Description |
+|---|---|
+| [Raspberry Pi AI HAT+ 2 (Hailo-10H)](Raspberry-Pi-AI-HAT+-2) | NPU-accelerated ASR, LLM, and Vision on Hailo-10H |
+| [LLM8850 Integration](LLM8850-Integration) | Local LLM inference via the LLM8850 module |
+| [LLM8850 Image Generation (LCM)](LLM8850-Image-Generation-LCM) | Image generation using LCM on LLM8850 |
+
 ### Large Language Models (LLM)
 
 | Page | Description |
 |---|---|
-| [LLM8850 Integration](LLM8850-Integration) | Local LLM inference via the LLM8850 module |
-| [LLM8850 Image Generation (LCM)](LLM8850-Image-Generation-LCM) | Image generation using LCM on LLM8850 |
 | [LLM — Perplexity](LLM-Perplexity) | Connect to Perplexity AI as a cloud LLM backend |
 | [How to Get Gemini API Key](How-to-Get-Gemini-API-Key) | Use Google Gemini as LLM backend |
 | [How to Get OpenAI API Key](How-to-Get-OpenAI-API-Key) | Use OpenAI as LLM backend |
@@ -65,6 +71,10 @@ The fastest way to get started is to flash a pre-built image onto your SD card:
 | [Web Display](Web-Display) | Browser-based display simulator for development and headless setups |
 | [Connect to OpenClaw](Connect-to-OpenClaw) | Use the chatbot as an IM client connected to OpenClaw |
 | [Run Local Services in Docker](Run-Local-Services-in-Docker) | Run dependencies (e.g., faster-whisper, ollama, piper) in Docker containers |
+
+### Development
+
+[Plugin Development](Plugin-Development) Guide to developing custom plugins for ASR, LLM, TTS, and more.
 
 
 ## Basic Architecture Overview
