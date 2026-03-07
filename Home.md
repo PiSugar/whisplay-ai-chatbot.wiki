@@ -1,5 +1,7 @@
 # Whisplay AI Chatbot
 
+<img src="https://docs.pisugar.com/img/whisplay_logo@4x-8.png" alt="Whisplay AI Chatbot" width="200" />
+
 **Whisplay AI Chatbot** is an open-source, voice-driven AI assistant designed to run on a Raspberry Pi with the [Whisplay HAT](https://github.com/PiSugar/whisplay-ai-chatbot). It supports wake-word activation, speech recognition, large language model inference, and text-to-speech output — all in a compact, battery-powered device.
 
 **Source code:** [https://github.com/PiSugar/whisplay-ai-chatbot](https://github.com/PiSugar/whisplay-ai-chatbot)
@@ -18,63 +20,64 @@
 
 The fastest way to get started is to flash a pre-built image onto your SD card:
 
-- [Pre-built Image — Basic (Pi Zero 2W)](Prebuild-Image-‐-Basic) — Standard online chatbot setup
-- [Pre-built Image — LLM8850](Prebuild-Image-‐-LLM8850) — Includes local LLM acceleration via LLM8850
-- [Pre-built Image — Pi 5 Offline](Prebuild-Image-‐-Pi5-Offline) — Fully offline setup for Raspberry Pi 5
+[Pre-built Image — Basic (Pi Zero 2W)](Prebuild-Image-‐-Basic) — Standard online chatbot setup
+
+[Pre-built Image — LLM8850](Prebuild-Image-‐-LLM8850) — Includes local LLM acceleration via LLM8850
+
+[Pre-built Image — Pi 5 Offline](Prebuild-Image-‐-Pi5-Offline) — Fully offline setup for Raspberry Pi 5
 
 
 ## Feature Overview & Navigation
 
 ### Speech Recognition (ASR)
 
-| Page | Description |
-|---|---|
-| [ASR — faster-whisper](ASR-‐-faster‐whisper) | Local ASR using faster-whisper (CTranslate2 accelerated) |
-| [ASR — whisper-http](ASR-‐-whisper‐http) | Local ASR served via HTTP |
-| [Picovoice (Leopard)](Picovoice) | ASR using Picovoice Leopard |
+[faster-whisper](ASR---faster-whisper) — Local ASR using faster-whisper (CTranslate2 accelerated)
+
+[whisper-http](ASR---whisper-http) — Local ASR served via HTTP
+
+[Picovoice (Leopard)](Picovoice) — ASR using Picovoice Leopard
 
 ### Wake Word Detection
 
-| Page | Description |
-|---|---|
-| [Wake Word (openWakeWord)](Wakeword) | Hands-free trigger using openWakeWord |
+[Wake Word (openWakeWord)](Wakeword) — Hands-free trigger using openWakeWord
 
 ### Hardware Accelerators
 
-| Page | Description |
-|---|---|
-| [Raspberry Pi AI HAT+ 2 (Hailo-10H)](Raspberry-Pi-AI-HAT+-2) | NPU-accelerated ASR, LLM, and Vision on Hailo-10H |
-| [LLM8850 Integration](LLM8850-Integration) | Local LLM inference via the LLM8850 module |
-| [LLM8850 Image Generation (LCM)](LLM8850-Image-Generation-LCM) | Image generation using LCM on LLM8850 |
+[Raspberry Pi AI HAT+ 2 (Hailo-10H)](Raspberry-Pi-AI-HAT+-2) — NPU-accelerated ASR, LLM, and Vision on Hailo-10H
+
+[LLM8850 Integration](LLM8850-Integration) — Local LLM inference via the LLM8850 module
+
+[LLM8850 Image Generation (LCM)](LLM8850-Image-Generation-LCM) — Image generation using LCM on LLM8850
 
 ### Large Language Models (LLM)
 
-| Page | Description |
-|---|---|
-| [LLM — Perplexity](LLM-Perplexity) | Connect to Perplexity AI as a cloud LLM backend |
-| [How to Get Gemini API Key](How-to-Get-Gemini-API-Key) | Use Google Gemini as LLM backend |
-| [How to Get OpenAI API Key](How-to-Get-OpenAI-API-Key) | Use OpenAI as LLM backend |
+[Perplexity](LLM-Perplexity) — Connect to Perplexity AI as a cloud LLM backend
+
+[Gemini API Key](How-to-Get-Gemini-API-Key) — Use Google Gemini as LLM backend
+
+[OpenAI API Key](How-to-Get-OpenAI-API-Key) — Use OpenAI as LLM backend
 
 ### Text to Speech (TTS)
 
-| Page | Description |
-|---|---|
-| [TTS — piper-http](TTS-‐-piper‐http) | Local TTS served via HTTP using piper |
-| [TTS — supertonic](TTS-‐-supertonic) | Local TTS using supertonic |
-| [Picovoice (Orca)](Picovoice) | TTS using Picovoice Orca |
+[piper-http](TTS---piper-http) — Local TTS served via HTTP using piper
+
+[supertonic](TTS---supertonic) — Local TTS using supertonic
+
+[Picovoice (Orca)](Picovoice) — TTS using Picovoice Orca
 
 ### Advanced Features
 
-| Page | Description |
-|---|---|
-| [RAG](RAG) | Retrieval-Augmented Generation with local vector search |
-| [Web Display](Web-Display) | Browser-based display simulator for development and headless setups |
-| [Connect to OpenClaw](Connect-to-OpenClaw) | Use the chatbot as an IM client connected to OpenClaw |
-| [Run Local Services in Docker](Run-Local-Services-in-Docker) | Run dependencies (e.g., faster-whisper, ollama, piper) in Docker containers |
+[RAG](RAG) — Retrieval-Augmented Generation with local vector search
+
+[Web Display](Web-Display) — Browser-based display simulator for development and headless setups
+
+[Connect to OpenClaw](Connect-to-OpenClaw) — Use the chatbot as an IM client connected to OpenClaw
+
+[Run Local Services in Docker](Run-Local-Services-in-Docker) — Run dependencies (e.g., faster-whisper, ollama, piper) in Docker containers
 
 ### Development
 
-[Plugin Development](Plugin-Development) Guide to developing custom plugins for ASR, LLM, TTS, and more.
+[Plugin Development](Plugin-Development) — Guide to developing custom plugins for ASR, LLM, TTS, and more.
 
 
 ## Basic Architecture Overview
