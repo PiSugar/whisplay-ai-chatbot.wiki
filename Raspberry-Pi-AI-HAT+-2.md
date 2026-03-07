@@ -10,15 +10,27 @@ with the Whisplay AI Chatbot, covering ASR, LLM, TTS, and Vision services.
 
 ---
 
-## ⚠️ Hardware Limitation: NPU Memory Exclusivity
+## ⚠️ Hardware Limitation: NPU Sharing
 
-The Hailo-10H on-chip SRAM is **not large enough** to hold two neural network
-models simultaneously — **ASR (Whisper)**, **LLM (hailo-ollama)**, and **VLM**
-are mutually exclusive. The `HailoRT` multi-process sharing service is not
-included in the `h10-hailort` package.
+The Hailo-10H NPU has limited on-chip SRAM. **`hailo-ollama`** (LLM) exclusively
+locks the VDevice on startup and **cannot coexist** with any other NPU service —
+starting it while another service holds the device will fail with
+`Failed to create VDevice`.
 
-Only **one** of the three NPU services can be active at a time. For whichever
-service is not running on the NPU, use a CPU-based or cloud alternative.
+**`hailo-whisper`** (ASR) and **`hailo-vlm`** (VLM), however, both use the
+`hailo-apps` Python SDK with a shared VDevice group and **can run side-by-side**.
+They share the NPU via time-slicing: sequential (non-overlapping) requests to
+each service work correctly, but truly simultaneous inference calls will cause
+one of them to fail with `HAILO_INVALID_OPERATION` (it recovers automatically
+on the next request).
+
+| Combination              | Works? | Notes                                                  |
+|--------------------------|--------|--------------------------------------------------------|
+| hailo-whisper + hailo-vlm | ✅ Yes  | Sequential requests OK; concurrent requests may error  |
+| hailo-whisper + hailo-ollama | ❌ No | hailo-ollama exclusively locks the VDevice              |
+| hailo-vlm + hailo-ollama    | ❌ No | hailo-ollama exclusively locks the VDevice              |
+
+For whichever service is not running on the NPU, use a CPU-based or cloud alternative.
 The sections below cover each service independently.
 
 ---
@@ -28,14 +40,16 @@ The sections below cover each service independently.
 ```
 ┌─────────────────────────── Raspberry Pi 5 (AI HAT+ 2) ────────────────────────────┐
 │                                                                                   │
+│   ╔══════════ Hailo-10H NPU  (shared VDevice, time-sliced) ════════════╗          │
+│   ║                                                                    ║          │
+│   ║  hailo-whisper-host.py :8807  (Whisper-Base.hef)  ← ASR  -┐        ║          │
+│   ║                                                           ├ can    ║          │
+│   ║  hailo-vlm-host.py     :8808  (VLM .hef)          ← Vision┘ coexist║          │
+│   ╚════════════════════════════════════════════════════════════════════╝          │
 │                                                                                   │
-│   ╔══════════════ Hailo-10H NPU  (one model loaded at a time) ════════╗           │
+│   ╔══════════ Hailo-10H NPU  (exclusive VDevice lock) ════════════════╗           │
 │   ║                                                                   ║           │
-│   ║  hailo-whisper-host.py :8807  (Whisper-Base.hef)  ← ASR           ║           │
-│   ║                         ── OR ──                                  ║           │
-│   ║  hailo-ollama          :8000  (qwen2.5-instruct)  ← LLM           ║           │
-│   ║                         ── OR ──                                  ║           │
-│   ║  hailo-vlm-host.py     :8808  (VLM .hef)          ← Vision        ║           │
+│   ║  hailo-ollama          :8000  (qwen2.5-instruct)  ← LLM  (alone)  ║           │
 │   ╚═══════════════════════════════════════════════════════════════════╝           │
 │                                                                                   │
 └───────────────────────────────────────────────────────────────────────────────────┘
@@ -97,7 +111,8 @@ pip install -e ".[gen-ai]"
 
 Runs speech recognition on the Hailo-10H NPU.
 
-> ⚠️ **NPU exclusive.** Stop `hailo-ollama` and `hailo-vlm` before starting this service.
+> ⚠️ **Cannot coexist with `hailo-ollama`.** Stop `hailo-ollama` before starting this service.
+> Can run alongside `hailo-vlm` (sequential requests only).
 > Use a cloud or CPU-based LLM (e.g. `gemini`) alongside it.
 
 ### Download the Model
@@ -176,7 +191,8 @@ HAILO_WHISPER_LANGUAGE=en
 
 Runs a quantised LLM on the Hailo-10H NPU via an Ollama-compatible REST API.
 
-> ⚠️ **NPU exclusive.** Stop `hailo-whisper` and `hailo-vlm` before starting this service.
+> ⚠️ **NPU exclusive.** `hailo-ollama` locks the VDevice exclusively.
+> Stop **both** `hailo-whisper` and `hailo-vlm` before starting this service.
 > Use a cloud or CPU-based ASR (e.g. Faster-Whisper, Gemini) alongside it.
 
 ### Install the Hailo GenAI Model Zoo
@@ -279,8 +295,9 @@ OLLAMA_ENABLE_TOOLS=false
 Runs vision/image-understanding on the Hailo-10H NPU, exposing an OpenAI-compatible
 `/v1/chat/completions` endpoint.
 
-> ⚠️ **NPU exclusive.** The VLM HEF is ~2 GB. Stop `hailo-whisper` and `hailo-ollama` before starting.
-> Use cloud ASR and LLM alongside it.
+> ⚠️ **Cannot coexist with `hailo-ollama`.** Stop `hailo-ollama` before starting this service.
+> Can run alongside `hailo-whisper` (sequential requests only; the VLM HEF is ~2 GB).
+> Use a cloud LLM alongside it.
 
 ### Install Dependencies
 
@@ -370,22 +387,29 @@ ENABLE_CAMERA=true
 USE_CAPTURED_IMAGE_IN_CHAT=true
 ```
 
-> Due to the limitaion of device memory, the VLM service can only process one one request at a time, then it will clean up the context. So it does not support multi-turn conversation.
+> The VLM service supports multi-turn conversation via the standard OpenAI API
+> convention: include the full conversation history in the `messages` array of
+> each request. The server automatically truncates long histories to the most
+> recent 3 user/assistant turns (plus the first image message) to prevent
+> output degradation from the small on-device model. The KV-cache is cleared
+> before every generation for consistent quality.
 
 ---
 
 ## Switching NPU Services
 
-Stop the current NPU service before starting another to avoid `Device busy` errors:
+`hailo-ollama` exclusively locks the VDevice, so stop **all** other NPU services
+before starting it. `hailo-whisper` and `hailo-vlm` can coexist.
 
 ```bash
-# Switch from Whisper ASR to hailo-ollama LLM
-sudo systemctl stop hailo-whisper.service
+# Switch to hailo-ollama LLM (must stop everything else first)
+sudo systemctl stop hailo-whisper.service hailo-vlm.service
 sudo systemctl start hailo-ollama.service
 
-# Switch back
+# Switch back to ASR + VLM (can start both)
 sudo systemctl stop hailo-ollama.service
 sudo systemctl start hailo-whisper.service
+sudo systemctl start hailo-vlm.service     # optional, can coexist with whisper
 ```
 
 Piper TTS runs on the CPU and is never affected by NPU switches.
