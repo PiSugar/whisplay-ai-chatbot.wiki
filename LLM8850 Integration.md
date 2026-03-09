@@ -18,6 +18,21 @@ git lfs install
 
 2. Follow the instructions in the [official document](https://docs.m5stack.com/en/guide/ai_accelerator/llm-8850/m5_llm_8850_software_install) to install the drivers for LLM8850.
 
+3. Install `axllm` — the unified LLM runtime for AXERA NPUs. This is required for running Qwen3-VL (and future AXERA models):
+
+```bash
+# One-line install (recommended)
+curl -fsSL https://raw.githubusercontent.com/AXERA-TECH/ax-llm/axllm/install.sh | bash
+```
+
+Alternatively, you can clone the repository and run the install script:
+
+```bash
+git clone -b axllm https://github.com/AXERA-TECH/ax-llm.git
+cd ax-llm
+./install.sh
+```
+
 
 ### LLM8850 Whisper ASR
 
@@ -44,12 +59,13 @@ Follow the instructions of the [official document](https://docs.m5stack.com/en/g
 
 Since the project should be run on two separate parts: model api server and tokenizer server, I created a simple script to start both servers easily, and also a startup script to run the servers on system boot.
 
-- Clone the official Repository and install dependencies:
+- Download the model and install dependencies:
 
 ```bash
 cd
-git clone https://huggingface.co/AXERA-TECH/Qwen3-1.7B
-cd Qwen3-1.7B
+mkdir -p AXERA-TECH/Qwen3-1.7B
+cd AXERA-TECH/Qwen3-1.7B
+hf download AXERA-TECH/Qwen3-1.7B --local-dir .
 pip install transformers jinja2 --break-system-packages
 chmod +x main_api_axcl_aarch64
 ```
@@ -149,54 +165,85 @@ Because the Qwen3-VL service on LLM8850 exposes an **OpenAI-compatible API**, it
 
 #### Setting Up the Qwen3-VL:2b Service on LLM8850
 
-Follow the official [AXERA Qwen3-VL documentation](https://huggingface.co/AXERA-TECH/Qwen3-VL-2B-Instruct-GPTQ-Int4) to build and deploy the model on your LLM8850. The service will expose an OpenAI-compatible endpoint, typically on port `8000` (same machine as Whisplay).
+Follow the official [AXERA Qwen3-VL documentation](https://huggingface.co/AXERA-TECH/Qwen3-VL-2B-Instruct-GPTQ-Int4) to build and deploy the model on your LLM8850. The service will expose an OpenAI-compatible endpoint on port `8000`.
+
+**Step 1** — Make sure `axllm` is installed (see [Prerequisites](#prerequisites) above).
+
+**Step 2** — Download the model:
+
+```bash
+cd
+mkdir -p AXERA-TECH/Qwen3-VL-2B-Instruct-GPTQ-Int4
+cd AXERA-TECH/Qwen3-VL-2B-Instruct-GPTQ-Int4
+hf download AXERA-TECH/Qwen3-VL-2B-Instruct-GPTQ-Int4 --local-dir .
+```
+
+If `hf` CLI is not available, you can also clone via git:
 
 ```bash
 cd
 git clone https://huggingface.co/AXERA-TECH/Qwen3-VL-2B-Instruct-GPTQ-Int4
-cd Qwen3-VL-2B-Instruct-GPTQ-Int4
-sudo chmod +x main_api_axcl_aarch64_api run_axcl_aarch64_api.sh
 ```
 
-Similar to the Qwen3-1.7b setup, you can create a `startup.sh` script for Qwen3-VL:2b:
+**Step 3** — Verify that `config.json` has `"devices": [0]`. If the file shows `[0, 1]`, edit it to `[0]`:
+
+```bash
+cd ~/AXERA-TECH/Qwen3-VL-2B-Instruct-GPTQ-Int4
+# Check the devices field
+grep devices config.json
+# If it shows [0, 1], fix it:
+sed -i 's/\[0, 1\]/[0]/' config.json
+```
+
+**Step 4** — Test the model (optional):
+
+```bash
+# CLI mode — interactive chat + image input
+axllm run ~/AXERA-TECH/Qwen3-VL-2B-Instruct-GPTQ-Int4/
+
+# Server mode — OpenAI-compatible API on port 8000
+axllm serve ~/AXERA-TECH/Qwen3-VL-2B-Instruct-GPTQ-Int4
+```
+
+**Step 5** — Create a systemd service for auto-start. Save the following as `startup.sh` in the model directory:
 
 ```bash
 #!/bin/bash
 
-# set the serve.sh as systemctl service
-
 echo "Setting up startup service..."
 
-# Create the service file
-WORKDIR=$(pwd)
+MODEL_DIR=$(cd ~/AXERA-TECH/Qwen3-VL-2B-Instruct-GPTQ-Int4 && pwd)
 SERVICE_NAME="qwen3-vl"
 SERVICE_FILE="/etc/systemd/system/$SERVICE_NAME.service"
 
-echo "[Service]
-Environment="PATH=/usr/local/bin:/usr/bin:/bin:/home/pi/.local/bin"
-[Unit]
+echo "[Unit]
 Description=Qwen3 VL Service
 After=network.target
+
 [Service]
-User=pi
+User=root
 Type=simple
-WorkingDirectory=$WORKDIR
-ExecStart=bash $WORKDIR/run_axcl_aarch64_api.sh
+WorkingDirectory=$MODEL_DIR
+ExecStart=/usr/bin/axllm serve $MODEL_DIR
 Restart=on-failure
-LogLevel=info
-StandardOutput=append:$WORKDIR/server.log
-StandardError=append:$WORKDIR/server-err.log
+StandardOutput=append:$MODEL_DIR/server.log
+StandardError=append:$MODEL_DIR/server-err.log
 
 [Install]
 WantedBy=multi-user.target" | sudo tee $SERVICE_FILE
 
-# Reload systemd to recognize the new service
 sudo systemctl daemon-reload
 sudo systemctl enable $SERVICE_NAME.service
 sudo systemctl start $SERVICE_NAME.service
 ```
 
-> **Note:** The exact flags and model paths depend on the specific AXERA release. Check the README of the official Qwen3-VL AXERA project for the correct arguments.
+Then run:
+
+```bash
+sudo bash startup.sh
+```
+
+> **Note:** `axllm serve` requires access to the NPU device. The service runs as `root` to ensure device permissions are available.
 
 #### Configure Whisplay for Qwen3-VL:2b
 
@@ -209,13 +256,11 @@ LLM_SERVER=openai
 # if you are using openai as ASR、TTS or LLM server, please set the following environment variables
 OPENAI_API_KEY=openai_api_key
 # the default model is gpt-4o, you can also choose other models
-OPENAI_LLM_MODEL=AXERA-TECH/Qwen3-VL-2B-Instruct-GPTQ-Int4
+OPENAI_LLM_MODEL=AXERA-TECH/Qwen3-VL-2B-Instruct
 # if you are using other openai compatible api server, please set the following environment variables
 OPENAI_API_BASE_URL=http://127.0.0.1:8000/v1
 # enable or disable tool calling for OpenAI-compatible servers, default is true. If the model does not support tools, please set it to false to avoid 400 error.
 OPENAI_ENABLE_TOOLS=false
-# for some openai compatible servers like llm8850 qwen3-vl, this should be set to true. (Probably a bug of axcl_api)
-OPENAI_USE_SINGLE_MESSAGE_PAYLOAD=true
 ```
 
 #### Enable Image Input in Chat
@@ -261,7 +306,7 @@ TTS_SERVER=llm8850melotts
 
 OPENAI_API_KEY=placeholder
 OPENAI_API_BASE_URL=http://localhost:8000/v1
-OPENAI_LLM_MODEL=qwen3-vl:2b
+OPENAI_LLM_MODEL=AXERA-TECH/Qwen3-VL-2B-Instruct
 OPENAI_USE_SINGLE_MESSAGE_PAYLOAD=true
 OPENAI_ENABLE_TOOLS=false
 
