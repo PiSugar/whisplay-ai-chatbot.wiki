@@ -218,14 +218,16 @@ SERVICE_FILE="/etc/systemd/system/$SERVICE_NAME.service"
 
 echo "[Unit]
 Description=Qwen3 VL Service
-After=network.target
+After=network.target whisper.service melotts.service
 
 [Service]
 User=root
 Type=simple
 WorkingDirectory=$MODEL_DIR
+ExecStartPre=/bin/sleep 15
 ExecStart=/usr/bin/axllm serve $MODEL_DIR
 Restart=on-failure
+RestartSec=10
 StandardOutput=append:$MODEL_DIR/server.log
 StandardError=append:$MODEL_DIR/server-err.log
 
@@ -243,7 +245,7 @@ Then run:
 sudo bash startup.sh
 ```
 
-> **Note:** `axllm serve` requires access to the NPU device. The service runs as `root` to ensure device permissions are available.
+> **Note:** `axllm serve` requires access to the NPU device. The service runs as `root` to ensure device permissions. It includes a 15-second startup delay (`ExecStartPre=/bin/sleep 15`) so that Whisper and MeloTTS finish initializing their NPU models first — without this delay, concurrent model loading can cause partial initialization failures and garbled output.
 
 #### Configure Whisplay for Qwen3-VL:2b
 
