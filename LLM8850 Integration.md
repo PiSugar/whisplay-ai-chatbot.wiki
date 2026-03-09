@@ -261,7 +261,7 @@ OPENAI_API_KEY=openai_api_key
 OPENAI_LLM_MODEL=AXERA-TECH/Qwen3-VL-2B-Instruct
 # if you are using other openai compatible api server, please set the following environment variables
 OPENAI_API_BASE_URL=http://127.0.0.1:8000/v1
-# axllm's don't support base64 image input, enable the following flag to use image file path instead
+# ax-llm don't support base64 image input, enable the following flag to use image file path instead
 OPENAI_USE_IMAGE_PATH=true
 # enable or disable tool calling for OpenAI-compatible servers, default is true. If the model does not support tools, please set it to false to avoid 400 error.
 OPENAI_ENABLE_TOOLS=false
