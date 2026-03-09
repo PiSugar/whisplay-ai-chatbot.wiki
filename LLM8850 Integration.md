@@ -212,7 +212,7 @@ axllm serve ~/AXERA-TECH/Qwen3-VL-2B-Instruct-GPTQ-Int4
 
 echo "Setting up startup service..."
 
-MODEL_DIR=$(cd ~/AXERA-TECH/Qwen3-VL-2B-Instruct-GPTQ-Int4 && pwd)
+MODEL_DIR="/home/pi/AXERA-TECH/Qwen3-VL-2B-Instruct-GPTQ-Int4"
 SERVICE_NAME="qwen3-vl"
 SERVICE_FILE="/etc/systemd/system/$SERVICE_NAME.service"
 
