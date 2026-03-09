@@ -256,7 +256,7 @@ LLM_SERVER=openai
 # if you are using openai as ASR、TTS or LLM server, please set the following environment variables
 OPENAI_API_KEY=openai_api_key
 # the default model is gpt-4o, you can also choose other models
-OPENAI_LLM_MODEL=AXERA-TECH/Qwen3-VL-2B-Instruct-GPTQ-Int4
+OPENAI_LLM_MODEL=AXERA-TECH/Qwen3-VL-2B-Instruct
 # if you are using other openai compatible api server, please set the following environment variables
 OPENAI_API_BASE_URL=http://127.0.0.1:8000/v1
 # enable or disable tool calling for OpenAI-compatible servers, default is true. If the model does not support tools, please set it to false to avoid 400 error.
@@ -306,7 +306,7 @@ TTS_SERVER=llm8850melotts
 
 OPENAI_API_KEY=placeholder
 OPENAI_API_BASE_URL=http://localhost:8000/v1
-OPENAI_LLM_MODEL=AXERA-TECH/Qwen3-VL-2B-Instruct-GPTQ-Int4
+OPENAI_LLM_MODEL=AXERA-TECH/Qwen3-VL-2B-Instruct
 OPENAI_ENABLE_TOOLS=false
 
 LLM8850_WHISPER_HOST=http://localhost:8801
