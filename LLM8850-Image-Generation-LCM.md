@@ -131,7 +131,7 @@ sudo ./startup.sh
 To customize the port or other options:
 
 ```bash
-sudo ./startup.sh --port 8806 --isize 512
+sudo ./startup.sh --port 8806 --isize 512 --python-bin /usr/bin/python3
 ```
 
 To uninstall the service later:
