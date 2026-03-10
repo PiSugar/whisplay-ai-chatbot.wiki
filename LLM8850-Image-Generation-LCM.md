@@ -89,6 +89,13 @@ The server provides two endpoints:
 You can test the service manually:
 
 ```bash
+# start the server (default port 8806)
+python3 serve.py --port 8806
+```
+
+In another terminal, run the health check and generation commands:
+
+```bash
 # Health check
 curl http://localhost:8806/health
 
@@ -153,7 +160,7 @@ Since the LCM service cannot run alongside Qwen3/Qwen3-VL on the same LLM8850, y
 
 ### LLM Backend Options
 
-#### Option A — Online LLM (e.g. Gemini, OpenAI, Grok, Perplexity)
+#### Option A — Online LLM / local LLM with tool calling (e.g. Gemini, OpenAI, Grok, Perplexity, ollama)
 
 Use a cloud LLM that supports tool/function calling. The LLM will automatically trigger the image generation tool when the user asks for an image.
 
@@ -172,28 +179,7 @@ LLM8850LCM_PORT=8806
 GEMINI_API_KEY=your_gemini_api_key
 ```
 
-#### Option B — Local Ollama (on a separate device or the host machine)
-
-If you have another machine running Ollama, point the chatbot to it:
-
-```bash
-ASR_SERVER=llm8850whisper
-LLM_SERVER=ollama
-TTS_SERVER=llm8850melotts
-
-IMAGE_GENERATION_SERVER=llm8850lcm
-
-OLLAMA_ENDPOINT=http://192.168.x.x:11434
-OLLAMA_MODEL=deepseek-r1:1.5b
-OLLAMA_ENABLE_TOOLS=true
-
-LLM8850_WHISPER_HOST=http://localhost:8801
-LLM8850_MELOTTS_HOST=http://localhost:8802
-LLM8850LCM_HOST=127.0.0.1
-LLM8850LCM_PORT=8806
-```
-
-#### Option C — Image-Tool-Direct Mode (No LLM, Image Generation Only)
+#### Option B — Image-Tool-Direct Mode (No LLM, Image Generation Only)
 
 If you only need image generation without conversation ability, use the `image-tool-direct` LLM mode. This bypasses the LLM entirely and sends the user's spoken text straight to the image generation tool as the prompt.
 
