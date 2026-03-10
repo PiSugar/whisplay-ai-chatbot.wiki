@@ -47,7 +47,7 @@ pip install https://github.com/AXERA-TECH/pyaxengine/releases/download/0.1.3.rc2
 Try running the model locally to verify the installation:
 
 ```bash
-python3 launcher.py --isize 256 --model_dir ax620e_models/ -o "ax620e_txt2img_axe.png" --prompt "Self-portrait oil painting, a beautiful cyborg with golden hair, 8k"
+python3 launcher.py -o "ax650n_txt2img_axe.png" --prompt "Self-portrait oil painting, a beautiful cyborg with golden hair, 8k"
 ```
 
 ---
