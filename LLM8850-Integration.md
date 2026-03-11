@@ -182,6 +182,8 @@ If `hf` CLI is not available, you can also clone via git:
 
 ```bash
 cd
+mkdir -p AXERA-TECH/Qwen3-VL-2B-Instruct-GPTQ-Int4
+cd AXERA-TECH
 git clone https://huggingface.co/AXERA-TECH/Qwen3-VL-2B-Instruct-GPTQ-Int4
 ```
 **Step 3** — Test the model (optional):
