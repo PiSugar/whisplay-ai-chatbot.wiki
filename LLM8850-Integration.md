@@ -184,18 +184,7 @@ If `hf` CLI is not available, you can also clone via git:
 cd
 git clone https://huggingface.co/AXERA-TECH/Qwen3-VL-2B-Instruct-GPTQ-Int4
 ```
-
-**Step 3** — Verify that `config.json` has `"devices": [0]`. If the file shows `[0, 1]`, edit it to `[0]`:
-
-```bash
-cd ~/AXERA-TECH/Qwen3-VL-2B-Instruct-GPTQ-Int4
-# Check the devices field
-grep devices config.json
-# If it shows [0, 1], fix it:
-sed -i 's/\[0, 1\]/[0]/' config.json
-```
-
-**Step 4** — Test the model (optional):
+**Step 3** — Test the model (optional):
 
 ```bash
 # CLI mode — interactive chat + image input
@@ -205,7 +194,7 @@ axllm run ~/AXERA-TECH/Qwen3-VL-2B-Instruct-GPTQ-Int4/
 axllm serve ~/AXERA-TECH/Qwen3-VL-2B-Instruct-GPTQ-Int4
 ```
 
-**Step 5** — Create a systemd service for auto-start. Save the following as `startup.sh` in the model directory:
+**Step 4** — Create a systemd service for auto-start. Save the following as `startup.sh` in the model directory:
 
 ```bash
 #!/bin/bash
