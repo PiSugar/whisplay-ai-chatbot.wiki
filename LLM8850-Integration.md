@@ -182,6 +182,8 @@ If `hf` CLI is not available, you can also clone via git:
 
 ```bash
 cd
+mkdir -p AXERA-TECH/Qwen3-VL-2B-Instruct-GPTQ-Int4
+cd AXERA-TECH
 git clone https://huggingface.co/AXERA-TECH/Qwen3-VL-2B-Instruct-GPTQ-Int4
 ```
 **Step 3** — Test the model (optional):
@@ -254,7 +256,11 @@ OPENAI_API_BASE_URL=http://127.0.0.1:8000/v1
 OPENAI_USE_IMAGE_PATH=true
 # enable or disable tool calling for OpenAI-compatible servers, default is true. If the model does not support tools, please set it to false to avoid 400 error.
 OPENAI_ENABLE_TOOLS=false
+# if the local model cannot handle long conversation history, limit the number of non-system messages kept in context. 0 means no limit.
+OPENAI_MAX_MESSAGES_LENGTH=20
 ```
+
+For some LLM8850 deployments, `Qwen3-VL` may become unstable or fail when the conversation history grows too long. In that case, set `OPENAI_MAX_MESSAGES_LENGTH` to a smaller value such as `10` or `20`. Only the first `system` message is always preserved; all other older messages are trimmed from history.
 
 #### Enable Image Input in Chat
 
@@ -301,6 +307,7 @@ OPENAI_API_KEY=placeholder
 OPENAI_API_BASE_URL=http://localhost:8000/v1
 OPENAI_LLM_MODEL=AXERA-TECH/Qwen3-VL-2B-Instruct
 OPENAI_ENABLE_TOOLS=false
+OPENAI_MAX_MESSAGES_LENGTH=20
 
 LLM8850_WHISPER_HOST=http://localhost:8801
 LLM8850_MELOTTS_HOST=http://localhost:8802

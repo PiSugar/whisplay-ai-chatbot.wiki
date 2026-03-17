@@ -125,7 +125,6 @@ Make it executable and run it with `sudo`:
 
 ```bash
 chmod +x startup.sh
-sudo ./startup.sh
 ```
 
 To customize the port or other options:
