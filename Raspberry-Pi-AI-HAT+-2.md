@@ -387,7 +387,7 @@ ENABLE_CAMERA=true
 USE_CAPTURED_IMAGE_IN_CHAT=true
 
 ENABLE_THINKING=false
-OPENAI_USE_STREAM=true
+OPENAI_USE_STREAM=false
 ```
 
 > The VLM service supports multi-turn conversation via the standard OpenAI API
