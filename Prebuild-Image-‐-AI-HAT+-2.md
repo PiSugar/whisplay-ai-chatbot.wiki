@@ -12,7 +12,7 @@ This project can run completely offline on the Pi 5 with Raspberry Pi AI HAT+ 2 
 ## Prebuild Image
 
 Click here to download the image:
-[whisplay-offline-aihat2-20260317.img.gz](https://img-storage.pisugar.uk/whisplay-offline-aihat2-20260317.img.gz)
+[whisplay-offline-aihat2-20260317.img.gz](https://img-storage.pisugar.uk/whisplay-offline-aihat2-20260317.img.gz) (12 GB)
 
 Remember to **extract** the `.gz` file into an `.img` file before flashing it.
 
