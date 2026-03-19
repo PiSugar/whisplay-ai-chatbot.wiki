@@ -56,6 +56,63 @@ After setting up the channel, you can start sending messages from OpenClaw to th
 
 In the chatbot log, you should see the poll requests from OpenClaw. If you don't see any poll requests, check the network connectivity between the chatbot and OpenClaw, and make sure the plugin is installed and configured correctly in OpenClaw.
 
+### Access the OpenClaw Control UI safely
+
+If you open the OpenClaw Control UI directly through the Raspberry Pi LAN address, the browser may show this error:
+
+```text
+control ui requires device identity (use HTTPS or localhost secure context)
+```
+
+This happens because the Control UI requires a secure browser context for device identity. `http://192.168.x.x:18789` is not treated as a secure context by the browser. The simplest fix is to access the Control UI through an SSH tunnel so the browser uses `localhost`.
+
+Create the tunnel on your local machine:
+
+```bash
+ssh -N -L 18789:127.0.0.1:18789 pi@<OPENCLAW_HOST>
+```
+
+Example:
+
+```bash
+ssh -N -L 18789:127.0.0.1:18789 pi@192.168.100.158
+```
+
+Then open the Control UI in your local browser:
+
+```text
+http://127.0.0.1:18789/
+```
+
+Notes:
+
+- Keep the SSH tunnel process running while using the Control UI.
+- If port `18789` is already in use on your local machine, choose another local port, for example:
+
+```bash
+ssh -N -L 28789:127.0.0.1:18789 pi@192.168.100.158
+```
+
+Then open:
+
+```text
+http://127.0.0.1:28789/
+```
+
+- If the UI asks for authentication, use the OpenClaw gateway token configured on the Raspberry Pi.
+- You can read the current OpenClaw gateway token on the Raspberry Pi with:
+
+```bash
+ssh pi@192.168.100.158 'python3 - <<"PY"
+import json, pathlib
+obj = json.loads(pathlib.Path("/home/pi/.openclaw/openclaw.json").read_text())
+print(obj.get("gateway", {}).get("auth", {}).get("token", ""))
+PY'
+```
+
+- The token is stored in `~/.openclaw/openclaw.json` under `gateway.auth.token`.
+- If you want to use the LAN address directly in the browser instead of an SSH tunnel, you must put the Control UI behind HTTPS.
+
 
 
 
