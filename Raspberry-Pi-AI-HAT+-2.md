@@ -118,7 +118,8 @@ Runs speech recognition on the Hailo-10H NPU.
 ### Download the Model
 
 ```bash
-source ~/hailo-apps/setup_env.sh
+cd ~/hailo-apps
+source setup_env.sh
 hailo-download-resources --group whisper_chat --arch hailo10h
 # Model saved to: /usr/local/hailo/resources/whisper_chat/Whisper-Base.hef (~131 MB)
 ```
@@ -126,7 +127,8 @@ hailo-download-resources --group whisper_chat --arch hailo10h
 ### Test Standalone
 
 ```bash
-source ~/hailo-apps/setup_env.sh
+cd ~/hailo-apps
+source setup_env.sh
 python3 ~/whisplay-ai-chatbot/python/speech-service/hailo-whisper-host.py --port 8807
 ```
 
@@ -308,7 +310,8 @@ pip install flask opencv-python-headless pillow --break-system-packages
 ### Download the Model
 
 ```bash
-source ~/hailo-apps/setup_env.sh
+cd ~/hailo-apps
+source setup_env.sh
 hailo-download-resources --group vlm_chat --arch hailo10h
 # ~2 GB HEF — download may take several minutes
 ```
@@ -316,7 +319,8 @@ hailo-download-resources --group vlm_chat --arch hailo10h
 ### Test Standalone
 
 ```bash
-source ~/hailo-apps/setup_env.sh
+cd ~/hailo-apps
+source setup_env.sh
 python3 ~/whisplay-ai-chatbot/python/speech-service/hailo-vlm-host.py --port 8808
 ```
 
