@@ -39,10 +39,10 @@ Clone the whisplay-im-openclaw-plugin for OpenClaw:
 
 ```bash
 cd
-git clone https://github.com/JdaieLin/whisplay-im-openclaw-plugin
+git clone https://github.com/PiSugar/whisplay-im-openclaw-plugin
 ```
 
-Install the plugin following the instructions in the plugin repository. You will need to set the same token in the plugin configuration as you set in the chatbot configuration.
+Install the plugin following the instructions in the 【plugin repository](https://github.com/PiSugar/whisplay-im-openclaw-plugin). You will need to set the same token in the plugin configuration as you set in the chatbot configuration.
 
 ### Configure OpenClaw channel to use Whisplay IM
 
