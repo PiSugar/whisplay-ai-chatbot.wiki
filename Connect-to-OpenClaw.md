@@ -42,14 +42,14 @@ cd
 git clone https://github.com/PiSugar/whisplay-im-openclaw-plugin
 ```
 
-Install the plugin following the instructions in the 【plugin repository](https://github.com/PiSugar/whisplay-im-openclaw-plugin). You will need to set the same token in the plugin configuration as you set in the chatbot configuration.
+Install the plugin following the instructions in the 【plugin repository](https://github.com/PiSugar/whisplay-im-openclaw-plugin). You will need to set the same token(credential) in the plugin configuration as you set in the chatbot configuration.
 
 ### Configure OpenClaw channel to use Whisplay IM
 
 In OpenClaw, you can create a new channel that uses the Whisplay IM plugin. Set the channel type to "Whisplay IM" and configure the necessary parameters.
 
-1. Ip: <CHATBOT_IP_ADDRESS>:18888 (replace <CHATBOT_IP_ADDRESS> with the actual IP address of the machine running the chatbot)
-2. Token: the same token you set in the chatbot configuration, optional but recommended for security
+1. Host(Ip): <CHATBOT_IP_ADDRESS>:18888 (replace <CHATBOT_IP_ADDRESS> with the actual IP address of the machine running the chatbot)
+2. Credential: the same credential you set in the chatbot configuration, optional but recommended for security
 3. Id: a unique identifier for the channel, can be any string. This will display in the OpenClaw's chat page.
 
 After setting up the channel, you can start sending messages from OpenClaw to the chatbot and receive responses. Try talking to OpenClaw using the chatbot device, and check the OpenClaw's log to see the incoming messages and responses.
