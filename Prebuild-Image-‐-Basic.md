@@ -14,15 +14,15 @@ You can follow the video tutorial to install it step by step, or simply download
 
 The Basic image is now built and published by GitHub Actions.
 
-Download the latest packaged image from GitHub Releases:
+Download the latest packaged image directly from GitHub Releases:
 
-[whisplay-basic-master-latest.img.xz](https://github.com/PiSugar/whisplay-ai-chatbot/releases/download/master-latest/whisplay-basic-master-latest.img.xz)
+[whisplay-basic.img.xz](https://github.com/PiSugar/whisplay-ai-chatbot/releases/latest/download/whisplay-basic.img.xz)
 
-You can also open the release page to download the image, checksum, and optional bmap file:
+You can also open the latest release page to download the image, checksum, and optional bmap file:
 
-[Basic image release assets](https://github.com/PiSugar/whisplay-ai-chatbot/releases/tag/master-latest)
+[Basic image latest release assets](https://github.com/PiSugar/whisplay-ai-chatbot/releases/latest)
 
-Tagged releases publish stable assets named `whisplay-basic-<tag>.img.xz`. Branch builds publish rolling prereleases such as `master-latest` and `develop-latest`.
+The latest release publishes the stable Basic image asset as `whisplay-basic.img.xz`.
 
 Remember to **extract** the `.xz` file into an `.img` file before flashing it.
 
@@ -52,24 +52,32 @@ The GitHub-packaged Basic image is built with `pi-gen` using the configuration i
 | cloud-init | Enabled |
 | Compression | `.img.xz` |
 | Default Wi-Fi country | `GB` |
+| Bootloader | [Whisplay U-Boot](https://github.com/PiSugar/whisplay-u-boot), installed as `u-boot-whisplay-rpi-arm64.bin` |
 | Build stages | `stage0 stage1 stage2 stage3 stage-whisplay` |
 
-The image writes build metadata to `/etc/whisplay-image/basic-release`:
+The image writes build metadata to `/etc/whisplay-image/basic-release` and `/etc/whisplay-image/u-boot-release`:
 
 ```bash
 WHISPLAY_RELEASE_VERSION=<release-or-branch-name>
 WHISPLAY_CHATBOT_REF=<git-ref>
 WHISPLAY_CHATBOT_REPO=<repo-url>
+WHISPLAY_UBOOT_REPO=PiSugar/whisplay-u-boot
+WHISPLAY_UBOOT_VERSION=latest
+WHISPLAY_UBOOT_ASSET=u-boot-whisplay-rpi-arm64.bin
+WHISPLAY_UBOOT_LOGO_ASSET=logo_lcd_240_280_rgb565.bmp
 ```
 
 This image comes pre-installed with the following software:
 
+* [Whisplay U-Boot](https://github.com/PiSugar/whisplay-u-boot) (shows the Whisplay boot logo on the SPI LCD before Linux starts)
 * [Whisplay HAT Driver](https://github.com/PiSugar/Whisplay) (driver for the soundcard and screen)
 * [whisplay-daemon](https://github.com/PiSugar/Whisplay) (local hardware daemon and app launcher)
 * [whisplay-ai-chatbot](https://github.com/PiSugar/whisplay-ai-chatbot) (this project, checked out from the release/tag/branch used by the image build)
 * [pisugar-power-manager](https://github.com/PiSugar/pisugar-power-manager-rs) (for displaying battery level, v2.3.2)
 * [sugar-wifi-conf](https://github.com/PiSugar/sugar-wifi-conf) (config Wi-Fi through BLE)
 * Node.js 20, Python dependencies, WM8960 audio configuration, fonts, and emoji assets required by the chatbot UI
+
+The image downloads `u-boot-whisplay-rpi-arm64.bin`, `logo_lcd_240_280_rgb565.bmp`, and their checksum files from the latest [Whisplay U-Boot release](https://github.com/PiSugar/whisplay-u-boot/releases/latest), installs them to the boot partition, then sets `enable_uart=1`, `uart_2ndstage=1`, and `kernel=u-boot-whisplay-rpi-arm64.bin` in `config.txt`.
 
 The image enables `whisplay-daemon.service`, `whisplay-chatbot-register.service`, WM8960 soundcard setup, PiSugar services, and the BLE Wi-Fi configuration service. `chatbot.service` is installed but is not enabled directly; the chatbot is registered with and launched by `whisplay-daemon`.
 
@@ -94,4 +102,3 @@ sudo systemctl restart chatbot.service
 ```
 
 This will apply the new settings.
-
