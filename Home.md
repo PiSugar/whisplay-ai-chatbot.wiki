@@ -77,6 +77,8 @@ The fastest way to get started is to flash a pre-built image onto your SD card:
 
 [Connect to OpenClaw](Connect-to-OpenClaw) — Use the chatbot as an IM client connected to OpenClaw
 
+[Connect to Hermes](Connect-to-Hermes) — Use the chatbot as an IM client connected to Hermes Agent
+
 [Run Local Services in Docker](Run-Local-Services-in-Docker) — Run dependencies (e.g., faster-whisper, ollama, piper) in Docker containers
 
 ### Development
