@@ -13,7 +13,12 @@ This project can run completely offline on the Pi 5. You can follow the video tu
 
 ## Prebuild Image
 
-Click Here: [whisplay-offline-20260207.img.gz](https://img-storage.pisugar.uk/whisplay-offline-20260207.img.gz) to download the image.
+Click Here: [whisplay-pi5-offline-20260618.img.gz](https://img-storage.pisugar.uk/whisplay-pi5-offline-20260618.img.gz) to download the image.
+
+Image details:
+
+* Compressed size: 3.6 GB
+* SHA256: `cca64419159702a352bcf667b6ff7988c125258943244b8739f86315fd262263`
 
 Remember to **extract** the `.gz` file into an `.img` file before flashing it.
 
@@ -28,20 +33,15 @@ user: admin
 password: admin
 ```
 
-**Note**: The image may not auto-expand. It is recommended to manually expand the image to the actual size of the SD card when you log in via SSH for the first time.
-
-```bash
-sudo raspi-config --expand-rootfs
-sudo reboot
-```
+**Note**: The image includes the first-boot root filesystem expansion service. On first boot, it will automatically expand the root partition to use the available space on the SD card.
 
 This image is based on the latest version of the Raspberry Pi OS (Debian Trixie with the Raspberry Pi Desktop 64-bit, 2025-12-24) and comes pre-installed with the following software:
 
-* [Faster-Whisper](https://github.com/SYSTRAN/faster-whisper) (speech-to-text, running on a python server)
-* [Ollama](https://github.com/ollama/ollama) (ollama verion: 0.14.2, with model: qwen3:1.7b)
-* [Piper](https://github.com/OHF-Voice/piper1-gpl) (text-to-speech, running with piper-http)
+* [Faster-Whisper](https://github.com/SYSTRAN/faster-whisper) (speech-to-text, `faster-whisper` 1.2.1, preloaded `tiny` model, running on a local Python server)
+* [Ollama](https://github.com/ollama/ollama) (Ollama 0.30.10, preloaded `qwen3:1.7b`; tool calling is enabled and thinking is disabled in the default configuration)
+* [Piper](https://github.com/OHF-Voice/piper1-gpl) (`piper-tts[http]` 1.3.0, preloaded `en_US-amy-medium`, running with piper-http)
 * [Whisplay HAT Driver](https://github.com/PiSugar/Whisplay) (driver for the soundcard and screen)
-* [whisplay-ai-chatbot](https://github.com/PiSugar/whisplay-ai-chatbot) (this project, v1.5.2)
+* [whisplay-ai-chatbot](https://github.com/PiSugar/whisplay-ai-chatbot) (this project, pre-installed and configured for the local offline stack)
 * [pisugar-power-manager](https://github.com/PiSugar/pisugar-power-manager-rs) (v2.3.2, for displaying battery level)
 * [sugar-wifi-conf](https://github.com/PiSugar/sugar-wifi-conf) (config Wi-Fi through BLE)
 
@@ -74,6 +74,5 @@ sudo systemctl restart chatbot.service
 ```
 
 This will apply the new settings.
-
 
 
