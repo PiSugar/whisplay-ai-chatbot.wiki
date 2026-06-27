@@ -13,12 +13,12 @@ This project can run completely offline on the Pi 5. You can follow the video tu
 
 ## Prebuild Image
 
-Click Here: [whisplay-pi5-offline-20260618.img.gz](https://img-storage.pisugar.uk/whisplay-pi5-offline-20260618.img.gz) to download the image.
+Click Here: [whisplay-pi5-offline-20260627.img.gz](https://img-storage.pisugar.uk/whisplay-pi5-offline-20260627.img.gz) to download the image.
 
 Image details:
 
-* Compressed size: 3.6 GB
-* SHA256: `cca64419159702a352bcf667b6ff7988c125258943244b8739f86315fd262263`
+* Compressed size: 3.3 GB
+* SHA256: `4cc8346350b79bf98e86b08dc5b33b1c9b547a80bb748c2bc6366c019c4026db`
 
 Remember to **extract** the `.gz` file into an `.img` file before flashing it.
 
@@ -74,5 +74,4 @@ sudo systemctl restart chatbot.service
 ```
 
 This will apply the new settings.
-
 
