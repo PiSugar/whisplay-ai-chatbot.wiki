@@ -73,6 +73,8 @@ The fastest way to get started is to flash a pre-built image onto your SD card:
 
 [Music Playback](Music) — Play local songs by voice from a configured music library
 
+[LLM Tools](Tools) — Web search/page fetch tools and the optional Hardness local command tool
+
 [Web Display](Web-Display) — Browser-based display simulator for development and headless setups
 
 [Connect to OpenClaw](Connect-to-OpenClaw) — Use the chatbot as an IM client connected to OpenClaw
