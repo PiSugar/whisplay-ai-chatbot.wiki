@@ -52,9 +52,9 @@ This image is based on the latest version of the Raspberry Pi OS (Debian Trixie 
 
 Use the image burning tool to flash the .img file onto a TF card (no need to configure Wi-Fi). Once the flashing is complete, insert the card into your Raspberry Pi 5 and power it on to start using it. 
 
-If you need to connect to Wi-Fi for further configuration, you can download the [PiSugar APP](https://www.pisugar.net/app/) on your mobile phone.
+If you need to connect to Wi-Fi for further configuration, you can download the [PiSugar APP](https://app.pisugar.uk) on your mobile phone.
 
-<img width="300" height="300" alt="app_qrcode" src="https://github.com/user-attachments/assets/e1e21025-a582-442a-b700-4c18569067fd" />
+<a href="https://app.pisugar.uk"><img width="300" height="300" alt="PiSugar App download QR code" src="images/pisugar-app-qr.png" /></a>
 
 Use the "Wifi Config" feature to discover nearby devices, connect to your Raspberry Pi, and configure the Wi-Fi SSID and password. After a short wait, you will be able to see the Raspberry Pi's local network IP.
 
@@ -69,6 +69,5 @@ sudo systemctl restart chatbot.service
 ```
 
 This will apply the new settings.
-
 
 

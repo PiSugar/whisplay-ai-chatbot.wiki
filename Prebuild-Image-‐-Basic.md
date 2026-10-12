@@ -85,9 +85,9 @@ The image enables `whisplay-daemon.service`, `whisplay-chatbot-register.service`
 
 Use the image burning tool to flash the `.img` file onto a TF card (you can pre-config your own Wi-Fi in Raspberry Pi Imager). Once the flashing is complete, insert the card into your Raspberry Pi Zero 2W and power it on.
 
-To connect the Pi via Wi-Fi for further configuration, you can download the [PiSugar APP](https://www.pisugar.net/app/) on your mobile phone. The Pi will broadcast its Wi-Fi status and IP via BLE.
+To connect the Pi via Wi-Fi for further configuration, you can download the [PiSugar APP](https://app.pisugar.uk) on your mobile phone. The Pi will broadcast its Wi-Fi status and IP via BLE.
 
-<img width="300" height="300" alt="app_qrcode" src="https://github.com/user-attachments/assets/e1e21025-a582-442a-b700-4c18569067fd" />
+<a href="https://app.pisugar.uk"><img width="300" height="300" alt="PiSugar App download QR code" src="images/pisugar-app-qr.png" /></a>
 
 Use the "Wifi Config" feature to discover nearby devices, connect to your Raspberry Pi, and configure the Wi-Fi SSID and password. After a short wait, you will be able to see the Raspberry Pi's local network IP.
 
