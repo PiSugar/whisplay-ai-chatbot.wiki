@@ -64,6 +64,8 @@ python -c "import openwakeword.utils as u; u.download_models()"
 WAKE_WORD_ENABLED=true
 # if you have setup virtual environment for the wake word python script, you can specify the python binary path here, otherwise it will use "python3" by default
 # WAKE_WORD_PYTHON_PATH=/home/pi/.pyenv/versions/python311/bin/python
+# Optional ALSA capture device. By default it uses ALSA_INPUT_DEVICE or auto-detects the Whisplay sound card.
+# WAKE_WORD_ALSA_DEVICE=hw:whisplaysound,0
 # Wake word names (comma-separated) or custom model paths (comma-separated)
 WAKE_WORDS=hey_jarvis
 # WAKE_WORD_MODEL_PATHS=/path/to/custom.tflite
