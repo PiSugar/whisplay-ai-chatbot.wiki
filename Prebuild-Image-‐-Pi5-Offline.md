@@ -13,12 +13,12 @@ This project can run completely offline on the Pi 5. You can follow the video tu
 
 ## Prebuild Image
 
-Click Here: [whisplay-pi5-offline-20260627.img.gz](https://img-storage.pisugar.uk/whisplay-pi5-offline-20260627.img.gz) to download the image.
+Click Here: [whisplay-pi5-offline-20261028.img.gz](https://img-storage.pisugar.uk/whisplay-pi5-offline-20261028.img.gz) to download the image.
 
 Image details:
 
-* Compressed size: 3.3 GB
-* SHA256: `4cc8346350b79bf98e86b08dc5b33b1c9b547a80bb748c2bc6366c019c4026db`
+* Compressed size: 6.5 GB
+* SHA256: `9d33c0361a8464d814ec74948f7438ca6b858022bb145dacead3ef2ea529e177`
 
 Remember to **extract** the `.gz` file into an `.img` file before flashing it.
 
@@ -38,12 +38,22 @@ password: admin
 This image is based on the latest version of the Raspberry Pi OS (Debian Trixie with the Raspberry Pi Desktop 64-bit, 2025-12-24) and comes pre-installed with the following software:
 
 * [Faster-Whisper](https://github.com/SYSTRAN/faster-whisper) (speech-to-text, `faster-whisper` 1.2.1, preloaded `tiny` model, running on a local Python server)
-* [Ollama](https://github.com/ollama/ollama) (Ollama 0.30.10, preloaded `qwen3:1.7b`; tool calling is enabled and thinking is disabled in the default configuration)
+* [Ollama](https://github.com/ollama/ollama) (preloaded `gemma4:e2b`; the previous `qwen3:1.7b` model has been removed)
 * [Piper](https://github.com/OHF-Voice/piper1-gpl) (`piper-tts[http]` 1.3.0, preloaded `en_US-amy-medium`, running with piper-http)
-* [Whisplay HAT Driver](https://github.com/PiSugar/Whisplay) (driver for the soundcard and screen)
-* [whisplay-ai-chatbot](https://github.com/PiSugar/whisplay-ai-chatbot) (this project, pre-installed and configured for the local offline stack)
-* [pisugar-power-manager](https://github.com/PiSugar/pisugar-power-manager-rs) (v2.3.2, for displaying battery level)
-* [sugar-wifi-conf](https://github.com/PiSugar/sugar-wifi-conf) (config Wi-Fi through BLE)
+* [openWakeWord](https://github.com/dscripka/openWakeWord) 0.6.0 (installed in a Python 3.11 pyenv environment, with the `hey_jarvis` model preloaded and wake-word detection enabled by default)
+* [Whisplay HAT Driver](https://github.com/PiSugar/Whisplay) v3.2.6 (driver for the sound card and screen)
+* [whisplay-ai-chatbot](https://github.com/PiSugar/whisplay-ai-chatbot) v2.1.7 (pre-installed and configured for the local offline stack)
+* [pisugar-power-manager](https://github.com/PiSugar/pisugar-power-manager-rs) v2.3.2 (for displaying the battery level)
+* [sugar-wifi-config (`sugar-wifi-conf`)](https://github.com/PiSugar/sugar-wifi-conf) v2.3.1 (configures Wi-Fi through BLE)
+
+### Default image configuration
+
+* The Whisplay daemon starts `whisplay-ai-chatbot` automatically at boot. It waits for the Ollama API to become ready before launching the chatbot.
+* Wake-word detection is enabled by default. Say **“Hey Jarvis”** to activate the chatbot hands-free.
+* Ollama contains only the `gemma4:e2b` model used by the default chatbot configuration.
+* The chatbot `data/` directory and its runtime cache are empty in the distributed image.
+* Saved Wi-Fi network profiles are removed from the image. Configure Wi-Fi through the PiSugar app or web Wi-Fi configuration page after first boot if needed.
+* The Whisplay daemon has passwordless sudo permission only for system reboot and power-off operations.
 
 ## Important Update
 
