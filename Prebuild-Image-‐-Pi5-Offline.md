@@ -13,12 +13,13 @@ This project can run completely offline on the Pi 5. You can follow the video tu
 
 ## Prebuild Image
 
-Click Here: [whisplay-pi5-offline-20261028.img.gz](https://img-storage.pisugar.uk/whisplay-pi5-offline-20261028.img.gz) to download the image.
+Click Here: [whisplay-pi5-offline-20261029.img.gz](https://img-storage.pisugar.uk/whisplay-pi5-offline-20261029.img.gz) to download the image.
 
 Image details:
 
-* Compressed size: 6.5 GB
-* SHA256: `9d33c0361a8464d814ec74948f7438ca6b858022bb145dacead3ef2ea529e177`
+* Compressed size: 6.51 GiB (6,989,839,100 bytes)
+* SHA256: `2a9ce4a2edacbc1116c8ecacfe7aaa97317beda39aab277a640cd7f346067562`
+* [Download the SHA256 checksum file](https://img-storage.pisugar.uk/whisplay-pi5-offline-20261029.img.gz.sha256)
 
 Remember to **extract** the `.gz` file into an `.img` file before flashing it.
 
@@ -34,6 +35,8 @@ password: admin
 ```
 
 **Note**: The image includes the first-boot root filesystem expansion service. On first boot, it will automatically expand the root partition to use the available space on the SD card.
+
+**2026-10-29 update:** This image fixes the first-boot filesystem expansion loop reported with the 2026-10-28 image in [Issue #81](https://github.com/PiSugar/whisplay-ai-chatbot/issues/81#issuecomment-6469134035). Expansion after a fresh flash and a subsequent reboot have both been verified on a Raspberry Pi 5 with a 32 GB card. If the previous image repeatedly shows an expansion error, download this replacement and reflash the card.
 
 This image is based on the latest version of the Raspberry Pi OS (Debian Trixie with the Raspberry Pi Desktop 64-bit, 2025-12-24) and comes pre-installed with the following software:
 
