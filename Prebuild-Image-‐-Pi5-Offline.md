@@ -13,13 +13,13 @@ This project can run completely offline on the Pi 5. You can follow the video tu
 
 ## Prebuild Image
 
-Click Here: [whisplay-pi5-offline-20261030.img.gz](https://img-storage.pisugar.uk/whisplay-pi5-offline-20261030.img.gz) to download the image.
+Click Here: [whisplay-pi5-offline-20261031.img.gz](https://img-storage.pisugar.uk/whisplay-pi5-offline-20261031.img.gz) to download the image.
 
 Image details:
 
-* Compressed size: 6.52 GiB (7,000,483,935 bytes)
-* SHA256: `b4e831936bb5075f20a532b57c4b3e986807f126b6ea8dd17a61d1e9fc352ab5`
-* [Download the SHA256 checksum file](https://img-storage.pisugar.uk/whisplay-pi5-offline-20261030.img.gz.sha256)
+* Compressed size: 6.50 GiB (6,977,937,515 bytes)
+* SHA256: `f2f0a586557f73eb9b17cefb350abbf20eb37466d7b22060e2f3272032c73206`
+* [Download the SHA256 checksum file](https://img-storage.pisugar.uk/whisplay-pi5-offline-20261031.img.gz.sha256)
 
 Remember to **extract** the `.gz` file into an `.img` file before flashing it.
 
@@ -35,6 +35,8 @@ password: admin
 ```
 
 **Note**: The image includes the first-boot root filesystem expansion service. On first boot, it will automatically expand the root partition to use the available space on the SD card.
+
+**2026-10-31 update:** This image was rebuilt from the latest verified Pi 5 TF card. The first-boot expansion and Whisplay sound-card compatibility safeguards from the previous release remain in place. Before publication, runtime chatbot data, saved Wi-Fi profiles, shell histories, logs, and every active third-party API key, access token, and secret field were removed from the distribution copy. The final ext4 filesystem, gzip stream, and decompressed image hash were verified offline.
 
 **2026-10-30 update:** This image keeps one explicit `dtoverlay=whisplay-soundcard` boot entry so the sound card works on both newer EEPROM-equipped Whisplay boards and older boards without an EEPROM. It also re-arms the verified first-boot expansion service after shrinking: the legacy `init_resize.sh` override and stale completion marker are absent, and the image passed an offline filesystem check. Runtime chatbot data, saved Wi-Fi profiles, and source-card API credentials were removed from the distributed copy.
 
