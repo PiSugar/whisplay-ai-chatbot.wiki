@@ -13,13 +13,13 @@ This project can run completely offline on the Pi 5. You can follow the video tu
 
 ## Prebuild Image
 
-Click Here: [whisplay-pi5-offline-20261029.img.gz](https://img-storage.pisugar.uk/whisplay-pi5-offline-20261029.img.gz) to download the image.
+Click Here: [whisplay-pi5-offline-20261030.img.gz](https://img-storage.pisugar.uk/whisplay-pi5-offline-20261030.img.gz) to download the image.
 
 Image details:
 
-* Compressed size: 6.51 GiB (6,989,839,100 bytes)
-* SHA256: `2a9ce4a2edacbc1116c8ecacfe7aaa97317beda39aab277a640cd7f346067562`
-* [Download the SHA256 checksum file](https://img-storage.pisugar.uk/whisplay-pi5-offline-20261029.img.gz.sha256)
+* Compressed size: 6.52 GiB (7,000,483,935 bytes)
+* SHA256: `b4e831936bb5075f20a532b57c4b3e986807f126b6ea8dd17a61d1e9fc352ab5`
+* [Download the SHA256 checksum file](https://img-storage.pisugar.uk/whisplay-pi5-offline-20261030.img.gz.sha256)
 
 Remember to **extract** the `.gz` file into an `.img` file before flashing it.
 
@@ -35,6 +35,8 @@ password: admin
 ```
 
 **Note**: The image includes the first-boot root filesystem expansion service. On first boot, it will automatically expand the root partition to use the available space on the SD card.
+
+**2026-10-30 update:** This image keeps one explicit `dtoverlay=whisplay-soundcard` boot entry so the sound card works on both newer EEPROM-equipped Whisplay boards and older boards without an EEPROM. It also re-arms the verified first-boot expansion service after shrinking: the legacy `init_resize.sh` override and stale completion marker are absent, and the image passed an offline filesystem check. Runtime chatbot data, saved Wi-Fi profiles, and source-card API credentials were removed from the distributed copy.
 
 **2026-10-29 update:** This image fixes the first-boot filesystem expansion loop reported with the 2026-10-28 image in [Issue #81](https://github.com/PiSugar/whisplay-ai-chatbot/issues/81#issuecomment-6469134035). Expansion after a fresh flash and a subsequent reboot have both been verified on a Raspberry Pi 5 with a 32 GB card. If the previous image repeatedly shows an expansion error, download this replacement and reflash the card.
 
