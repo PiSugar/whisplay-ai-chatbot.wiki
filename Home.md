@@ -33,6 +33,8 @@ The fastest way to get started is to flash a pre-built image onto your SD card:
 
 ### Speech Recognition (ASR)
 
+[Zipformer](ASR-Zipformer) — Offline English ASR with native streaming subtitles on Raspberry Pi
+
 [faster-whisper](ASR---faster-whisper) — Local ASR using faster-whisper (CTranslate2 accelerated)
 
 [whisper-http](ASR---whisper-http) — Local ASR served via HTTP

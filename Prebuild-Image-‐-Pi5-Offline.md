@@ -92,3 +92,6 @@ sudo systemctl restart chatbot.service
 
 This will apply the new settings.
 
+To use native streaming subtitles with the local microphone, install and enable
+the optional Zipformer provider. [Zipformer setup](ASR-Zipformer)
+
