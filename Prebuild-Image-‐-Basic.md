@@ -75,7 +75,7 @@ This image comes pre-installed with the following software:
 * [whisplay-ai-chatbot](https://github.com/PiSugar/whisplay-ai-chatbot) (this project, checked out from the release/tag/branch used by the image build)
 * [pisugar-power-manager](https://github.com/PiSugar/pisugar-power-manager-rs) (for displaying battery level, v2.3.2)
 * [sugar-wifi-conf](https://github.com/PiSugar/sugar-wifi-conf) (config Wi-Fi through BLE)
-* Node.js 20, Python dependencies, unified `whisplaysound` audio configuration, fonts, and emoji assets required by the chatbot UI
+* Node.js 22, Python dependencies, unified `whisplaysound` audio configuration, fonts, and emoji assets required by the chatbot UI
 
 The image downloads `u-boot-whisplay-rpi-arm64.bin`, `logo_lcd_240_280_rgb565.bmp`, and their checksum files from the latest [Whisplay U-Boot release](https://github.com/PiSugar/whisplay-u-boot/releases/latest), installs them to the boot partition, then sets `enable_uart=1`, `uart_2ndstage=1`, and `kernel=u-boot-whisplay-rpi-arm64.bin` in `config.txt`.
 
