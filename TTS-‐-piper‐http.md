@@ -7,10 +7,6 @@ More details can be found in the [piper-tts GitHub repository](https://github.co
 You can install using pip:
 
 ```bash
-# if you have piper installed before, skip this line
-# the latest piper version 1.4.0 is not working. I'm using 1.3.0 here.
-pip install -U piper-tts==1.3.0 --break-system-packages
-
 pip install -U piper-tts[http] --break-system-packages
 
 ```
@@ -36,10 +32,11 @@ These commands are just for testing the piper HTTP server to make sure everythin
 python3 -m piper.http_server -m en_US-amy-medium --port 8805
 ```
 
-use another terminal to test the server:
+Use another terminal to test a recent Piper release. Piper 1.3.0 accepts this
+request at `/` instead of `/synthesize`.
 
 ```bash
-curl -X POST -H 'Content-Type: application/json' -d '{ "text": "This is a test." }' -o test.wav localhost:8805
+curl -X POST -H 'Content-Type: application/json' -d '{ "text": "This is a test." }' -o test.wav http://localhost:8805/synthesize
 ```
 
 You should hear the TTS audio in `test.wav`.
@@ -61,6 +58,8 @@ TTS_SERVER=piper-http
 
 # PIPER_HTTP_HOST=localhost
 # PIPER_HTTP_PORT=8805
+# Leave PIPER_HTTP_PATH unset to detect / or /synthesize automatically.
+# Set it only to override detection for a custom route.
 
 # specify the voice model to use, you should download it beforehand, use this command to download a model: `python3 -m piper.download_voices en_US-amy-medium`
 
