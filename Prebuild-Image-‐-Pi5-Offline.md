@@ -1,5 +1,7 @@
 This project can run completely offline on the Pi 5. You can follow the video tutorial to install it step by step, or simply download the pre-built image and use it by inserting it into your Raspberry Pi.
 
+For the Whisplay Plus MIPI DSI touchscreen, see [Pi 5 Offline Plus](Prebuild-Image-Pi-5-Offline-Plus).
+
 ## Hardware Requirement
 
 * Raspberry Pi 5 (8GB or more)

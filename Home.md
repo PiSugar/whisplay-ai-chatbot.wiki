@@ -26,6 +26,8 @@ The fastest way to get started is to flash a pre-built image onto your SD card:
 
 [Pre-built Image — Pi 5 Offline](Prebuild-Image-‐-Pi5-Offline) — Fully offline setup for Raspberry Pi 5
 
+[Pre-built Image — Pi 5 Offline Plus](Prebuild-Image-Pi-5-Offline-Plus) — Offline setup for Pi 5 with the Whisplay Plus touchscreen
+
 [Pre-built Image — AI HAT+ 2](Prebuild-Image-‐-AI-HAT+-2) — Fully offline setup with Raspberry Pi AI HAT+ 2 (Hailo-10H)
 
 
