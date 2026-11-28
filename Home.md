@@ -24,9 +24,9 @@ The fastest way to get started is to flash a pre-built image onto your SD card:
 
 [Pre-built Image — LLM8850](Prebuild-Image-‐-LLM8850) — Includes local LLM acceleration via LLM8850
 
-[Pre-built Image — Pi 5 Offline](Prebuild-Image-‐-Pi5-Offline) — Fully offline setup for Raspberry Pi 5
+[Prebuilt Image — Pi 5 Offline](Prebuilt-Image-Pi-5-Offline) — Offline setup for Pi 5 with the Whisplay HAT SPI LCD
 
-[Pre-built Image — Pi 5 Offline Plus](Prebuild-Image-Pi-5-Offline-Plus) — Offline setup for Pi 5 with the Whisplay Plus touchscreen
+[Prebuilt Image — Pi 5 Offline Plus](Prebuilt-Image-Pi-5-Offline-Plus) — Offline setup for Pi 5 with the Whisplay Plus touchscreen
 
 [Pre-built Image — AI HAT+ 2](Prebuild-Image-‐-AI-HAT+-2) — Fully offline setup with Raspberry Pi AI HAT+ 2 (Hailo-10H)
 
