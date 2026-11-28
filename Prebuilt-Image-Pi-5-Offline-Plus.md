@@ -14,7 +14,7 @@ For the Whisplay HAT with an SPI LCD, use the [Pi 5 Offline prebuilt image](Preb
 - [Pi 5 Offline Plus image, 2026-11-28](https://img-storage.pisugar.uk/whisplay-pi5-offline-plus-20261128.img.gz)
 - [SHA-256 checksum](https://img-storage.pisugar.uk/whisplay-pi5-offline-plus-20261128.img.gz.sha256)
 
-Verify the compressed download, extract the `.img` file, and flash it with Raspberry Pi Imager. Insert the card and power on the Pi. The image is configured to expand the root filesystem on first boot and launch the chatbot after the desktop and local services are ready. You can also open **Whisplay AI Chatbot** from the desktop.
+Verify the compressed download, extract the `.img` file, and flash it with Raspberry Pi Imager. Insert the card and power on the Pi. The image is configured to expand the root filesystem on first boot and launch the chatbot after the desktop and local services are ready.
 
 ## Preinstalled software
 
@@ -32,3 +32,7 @@ Verify the compressed download, extract the `.img` file, and flash it with Raspb
 | Sugar Wi-Fi Config | Optional Wi-Fi setup over Bluetooth |
 
 The default voice interaction is in English. Speech recognition, speech synthesis, and local model inference were verified on ARM64 with networking disabled. See the driver guide for the ribbon connections. [Whisplay Plus installation guide](https://github.com/PiSugar/whisplay-plus#install)
+
+## How To Use
+
+Once the Raspberry Pi desktop loads, double-click **Whisplay AI Chatbot** on the desktop to open the app on the Whisplay Plus touchscreen.
