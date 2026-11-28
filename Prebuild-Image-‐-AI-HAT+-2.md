@@ -52,7 +52,7 @@ The default configuration uses **Faster-Whisper (CPU) + hailo-ollama (NPU) + Pip
 
 | Service | Runs on | Notes |
 |---------|---------|-------|
-| Faster-Whisper (ASR) | CPU | Same as the Basic image |
+| Faster-Whisper (ASR) | CPU | Runs independently of the NPU |
 | hailo-ollama (LLM)   | NPU | qwen2.5-1.5b-instruct, exclusively locks NPU |
 | Piper (TTS)          | CPU | English model |
 

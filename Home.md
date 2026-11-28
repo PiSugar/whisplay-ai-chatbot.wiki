@@ -20,7 +20,7 @@
 
 The fastest way to get started is to flash a pre-built image onto your SD card:
 
-[Pre-built Image — Basic (Pi Zero 2W)](Prebuild-Image-‐-Basic) — Standard online chatbot setup
+[Pre-built Images — Whisplay HAT and HAT+](Prebuild-Image-‐-Basic) — Separate SPI LCD and DSI touchscreen images
 
 [Pre-built Image — LLM8850](Prebuild-Image-‐-LLM8850) — Includes local LLM acceleration via LLM8850
 
