@@ -18,13 +18,13 @@ Connect the HAT with the Pi powered off, then insert the card and power on. If y
 | Setting | Whisplay HAT | Whisplay HAT+ |
 | --- | --- | --- |
 | Hostname | `whisplay-basic` | `whisplay-plus-basic` |
-| Boot path | Whisplay U-Boot SPI splash | Raspberry Pi firmware and desktop |
+| Boot splash | SPI logo in Whisplay U-Boot | DSI touchscreen logo in Plymouth starting with v2.5.2 |
 | Hardware software | Whisplay driver and hardware daemon | Native HAT+ display, touch, and audio drivers |
 | Chatbot configuration | `WHISPLAY_HAT_MODEL=hat` | `WHISPLAY_HAT_MODEL=hat-plus` |
 
 Both images use 64-bit Raspberry Pi OS (Debian Trixie), Node.js 22, cloud-init, PiSugar Power Manager, and BLE Wi-Fi setup. The default Wi-Fi country is `GB`. The default SSH credentials are `pi` / `raspberry`, and the default PiSugar Power Manager credentials are `admin` / `admin` for PiSugar 3.
 
-GitHub Actions builds both images from `packaging/pi-gen/basic/`. Build metadata is in `/etc/whisplay-image/basic-release`. The SPI image also records its U-Boot version in `/etc/whisplay-image/u-boot-release`.
+GitHub Actions builds both images from `packaging/pi-gen/basic/`. Build metadata is in `/etc/whisplay-image/basic-release`. Starting with v2.5.2, both images record the Whisplay U-Boot version in `/etc/whisplay-image/u-boot-release`. [Whisplay U-Boot v0.6.0](https://github.com/PiSugar/whisplay-u-boot/releases/tag/v0.6.0)
 
 ## Configure and launch
 
