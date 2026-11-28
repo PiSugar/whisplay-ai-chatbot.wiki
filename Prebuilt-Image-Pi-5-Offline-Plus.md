@@ -9,6 +9,10 @@ For the Whisplay HAT with an SPI LCD, use the [Pi 5 Offline prebuilt image](Preb
 - 32 GB or larger microSD card
 - Raspberry Pi 5 power supply or PiSugar 3 Plus
 
+![Whisplay Plus chatbot running on a Raspberry Pi 5 in its 3D-printed case](images/pi5-whisplay-plus-chatbot.jpg)
+
+[3D-printable case files](https://github.com/PiSugar/suit-cases/tree/main/pi5-whisplay-plus-chatbot)
+
 ## Download and flash
 
 - [Pi 5 Offline Plus image, 2026-11-28](https://img-storage.pisugar.uk/whisplay-pi5-offline-plus-20261128.img.gz)
