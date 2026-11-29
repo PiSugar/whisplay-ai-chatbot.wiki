@@ -2,7 +2,7 @@ The EASY EAI EAI182X-M2 lets Whisplay run local chat, photo understanding, and s
 
 ## Measured RK1828 memory and deployment choices
 
-Tested on a Raspberry Pi 5 with a 5,120 MB RK1828, PCIe driver 3.3.1, RKNN3 runtime and firmware 1.2.0, and `rknn-smi` 1.3.0. Values are total card memory used in MB, including the 36 MB idle baseline. They exclude Raspberry Pi RAM. Memory was sampled about every 200 ms. The chat servers used a 4,096-token context and received one short Chinese text request and one question about a red JPEG. Speech demos ran once per clip. Shorter peaks may fall between samples.
+Tested on a Raspberry Pi 5 with a 5,120 MB RK1828, PCIe driver 3.3.1, RKNN3 runtime and firmware 1.2.0, and `rknn-smi` 1.3.0. Values are total card memory used in MB, including the 36 MB idle baseline. They exclude Raspberry Pi RAM. Memory was sampled about every 200 ms. The chat servers used a 4,096-token context and received one short Chinese text request and one question about a red JPEG. The original ASR tests ran once per clip. The standalone VITS test used a resident demo worker. Shorter peaks may fall between samples.
 
 | On-card workload | Server ready | After text | After photo | Sampled peak | Result |
 | --- | ---: | ---: | ---: | ---: | --- |
@@ -11,9 +11,9 @@ Tested on a Raspberry Pi 5 with a 5,120 MB RK1828, PCIe driver 3.3.1, RKNN3 runt
 | InternVL3-2B | 1,339 | 1,795 | 1,795 | 1,795 | Returned a Chinese greeting and identified the red image |
 | Qwen3-ASR-0.6B | — | — | — | 1,834 | Returned a Chinese transcript with a recognition error in the test phrase |
 | InternVL3-2B + Qwen3-ASR-0.6B | — | — | — | 3,844 | ASR returned a transcript while the vision server was still resident after the photo request |
-| Qwen3-TTS-1.7B | — | — | — | 1,896 | Failed on RKNN3 1.2.0, including when running alone. No WAV was produced |
+| VITS LJSpeech (English TTS) | 116 | — | — | 116 | Produced a 5.22-second WAV. Usage stayed at 116 MB after synthesis and returned to 36 MB when the worker exited |
 
-In a separate English TTS run, VITS LJSpeech raised sampled card usage from 1,868 MB with Qwen3.5-2B resident to 1,949 MB. This test ran before a new chat or photo request, while the card still had that measured starting headroom.
+The standalone VITS worker used 80 MB above the idle baseline. In a separate English TTS run, VITS LJSpeech raised sampled card usage from 1,868 MB with Qwen3.5-2B resident to 1,949 MB. This test ran before a new chat or photo request, while the card still had that measured starting headroom.
 
 After the test processes exited, usage returned to 36 MB. After ASR alone exited in the combined run, the resident InternVL3 server returned to 1,795 MB.
 
