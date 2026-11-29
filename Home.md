@@ -49,6 +49,8 @@ The fastest way to get started is to flash a pre-built image onto your SD card:
 
 ### Hardware Accelerators
 
+[EASY EAI EAI182X-M2 (RK1828)](EAI182X-M2) — Offline model installation and measured card memory for chat, vision, ASR, and TTS
+
 [Raspberry Pi AI HAT+ 2 (Hailo-10H)](Raspberry-Pi-AI-HAT+-2) — NPU-accelerated ASR, LLM, and Vision on Hailo-10H
 
 [LLM8850 Integration](LLM8850-Integration) — Local LLM inference via the LLM8850 module
