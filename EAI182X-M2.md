@@ -1,4 +1,4 @@
-The EASY EAI EAI182X-M2 lets Whisplay run local chat, photo understanding, and speech recognition on the RK1828. On-card TTS is unavailable with the tested Qwen3-TTS-1.7B model on RKNN3 1.2.0. For offline speech synthesis on the Pi 5, [Piper is verified](#run-services-on-the-pi-cpu). Whisplay selects the chat, vision, ASR, and TTS providers independently, so you can run some services on the card and others on the Raspberry Pi.
+The EASY EAI EAI182X-M2 lets Whisplay run local chat, photo understanding, and speech recognition on the RK1828. English TTS with [VITS LJSpeech](#run-english-tts-with-vits-ljspeech) works on the card with RKNN3 1.2.0. The tested Qwen3-TTS models fail on that stack. For offline Mandarin speech synthesis, [Piper is verified on the Pi 5 CPU](#run-services-on-the-pi-cpu). Whisplay selects the chat, vision, ASR, and TTS providers independently, so you can run some services on the card and others on the Raspberry Pi.
 
 ## Measured RK1828 memory and deployment choices
 
@@ -12,6 +12,8 @@ Tested on a Raspberry Pi 5 with a 5,120 MB RK1828, PCIe driver 3.3.1, RKNN3 runt
 | Qwen3-ASR-0.6B | — | — | — | 1,834 | Returned a Chinese transcript with a recognition error in the test phrase |
 | InternVL3-2B + Qwen3-ASR-0.6B | — | — | — | 3,844 | ASR returned a transcript while the vision server was still resident after the photo request |
 | Qwen3-TTS-1.7B | — | — | — | 1,896 | Failed on RKNN3 1.2.0, including when running alone. No WAV was produced |
+
+In a separate English TTS run, VITS LJSpeech raised sampled card usage from 1,868 MB with Qwen3.5-2B resident to 1,949 MB. This test ran before a new chat or photo request, while the card still had that measured starting headroom.
 
 After the test processes exited, usage returned to 36 MB. After ASR alone exited in the combined run, the resident InternVL3 server returned to 1,795 MB.
 
@@ -164,6 +166,8 @@ EAI182X_ASR_MODEL_DIR=/home/pi/eai182x/models/Qwen3-ASR-0.6B-w4a16-8-offline
 
 Talker completed prefill, then the built-in sampler failed before the first codec token. The demo stayed in its completion wait after reporting `TALKER Error occurred during inference`. A host-side sampler generated the first token on the same hardware, but the subsequent Code Predictor still failed and no WAV was produced. Rockchip's issue tracker records the same initial failure. [Rockchip issue #34](https://github.com/airockchip/rknn3-model-zoo/issues/34)
 
+The official 0.6B Base variant also failed at the first Talker inference when tested alone on the same 1.2.0 stack. The process timed out without a WAV. [Qwen3-TTS-0.6B model card](https://huggingface.co/RKNNAI/RK182X-TTS-Qwen3-TTS-12Hz-0.6B-Base)
+
 The model card lists Runtime 1.1.0 as the validated version. A complete 1.1.0 stack remains unverified on the Pi 5. Swapping just the client library to 1.1.0 caused a protocol fingerprint mismatch with the 1.2.0 transfer proxy. Use matching runtime components when testing another version. [Qwen3-TTS model card](https://huggingface.co/RKNNAI/RK182X-TTS-Qwen3-TTS-12Hz-1.7B-Base/tree/v1.1.0)
 
 The commands below are for reproducing the test or verifying a different runtime and model combination. Complete the speech demo build setup in the ASR section first.
@@ -204,6 +208,35 @@ TTS_SERVER=eai182x
 EAI182X_TTS_BINARY=/home/pi/eai182x/rknn3-model-zoo/install/rk3588_linux_aarch64/rknn_Qwen3_TTS_demo/rknn_qwen3_tts_demo
 EAI182X_TTS_MODEL_DIR=/home/pi/eai182x/models/tts-demo
 EAI182X_TTS_SPEAKER=girl_base
+```
+
+## Run English TTS with VITS LJSpeech
+
+The Rockchip VITS demo generated a 5.10-second, 22,050 Hz mono WAV in 0.77 seconds of inference on Pi 5 with RKNN3 1.2.0. It used official LJSpeech example assets converted with Toolkit 1.2.0. The demo also documents the English VCTK multi-speaker model. The Whisplay `eai182x` TTS provider invokes the Qwen3-TTS demo, so use these steps to run VITS independently. [Rockchip VITS example](https://github.com/airockchip/rknn3-model-zoo/tree/V1.2.0/examples/vits)
+
+On a machine with [RKNN3 Toolkit 1.2.0](https://github.com/airockchip/rknn3-toolkit/tree/v1.2.0) and the V1.2.0 Model Zoo, download and convert the VITS example. The `rk1820` target is used for these model files on the RK1828.
+
+```bash
+(cd examples/vits/model && bash download_model.sh)
+cd examples/vits/python || exit 1
+python convert_step1.py ../model/vits_ljs_step1_slid.onnx rk1820 fp
+python convert_step2.py ../model/vits_ljs_step2_slid.onnx rk1820 fp
+```
+
+Copy the four `vits_ljs_*_slid_fp.rknn` and `vits_ljs_*_slid_fp.weight` files to `$HOME/eai182x/models/vits` on the Pi. From the V1.2.0 Model Zoo checkout on the Pi, build and run its C++ demo. The `cstring` compiler flag supplies the header required by `strlen` with the tested Pi compiler.
+
+```bash
+DISABLE_RGA=ON CXXFLAGS="-include cstring" bash build-linux.sh -t rk3588 -a aarch64 -d vits
+cd install/rk3588_linux_aarch64/rknn_vits_demo || exit 1
+models="$HOME/eai182x/models/vits"
+LD_LIBRARY_PATH="$PWD/lib" ./rknn_vits_demo \
+  --step1_model "$models/vits_ljs_step1_slid_fp.rknn" \
+  --step1_weight "$models/vits_ljs_step1_slid_fp.weight" \
+  --step2_model "$models/vits_ljs_step2_slid_fp.rknn" \
+  --step2_weight "$models/vits_ljs_step2_slid_fp.weight" \
+  --text 'Hello! This is an offline speech synthesis test.' \
+  --output "$PWD/vits-test.wav"
+aplay "$PWD/vits-test.wav"
 ```
 
 ## Run services on the Pi CPU
