@@ -1,4 +1,4 @@
-The EASY EAI EAI182X-M2 lets Whisplay run local chat, photo understanding, and speech recognition on the RK1828. Speech synthesis is experimental. Whisplay selects the chat, vision, ASR, and TTS providers independently, so you can run some services on the card and others on the Raspberry Pi.
+The EASY EAI EAI182X-M2 lets Whisplay run local chat, photo understanding, and speech recognition on the RK1828. On-card TTS is unavailable with the tested Qwen3-TTS-1.7B model on RKNN3 1.2.0. For offline speech synthesis on the Pi 5, [Piper is verified](#run-services-on-the-pi-cpu). Whisplay selects the chat, vision, ASR, and TTS providers independently, so you can run some services on the card and others on the Raspberry Pi.
 
 ## Measured RK1828 memory and deployment choices
 
@@ -11,7 +11,7 @@ Tested on a Raspberry Pi 5 with a 5,120 MB RK1828, PCIe driver 3.3.1, RKNN3 runt
 | InternVL3-2B | 1,339 | 1,795 | 1,795 | 1,795 | Returned a Chinese greeting and identified the red image |
 | Qwen3-ASR-0.6B | — | — | — | 1,834 | Returned a Chinese transcript with a recognition error in the test phrase |
 | InternVL3-2B + Qwen3-ASR-0.6B | — | — | — | 3,844 | ASR returned a transcript while the vision server was still resident after the photo request |
-| Qwen3-TTS-1.7B | — | — | — | 1,896 | First Talker inference failed at this usage. No WAV was produced |
+| Qwen3-TTS-1.7B | — | — | — | 1,896 | Failed on RKNN3 1.2.0, including when running alone. No WAV was produced |
 
 After the test processes exited, usage returned to 36 MB. After ASR alone exited in the combined run, the resident InternVL3 server returned to 1,795 MB.
 
@@ -158,9 +158,15 @@ EAI182X_ASR_BINARY=/home/pi/eai182x/rknn3-model-zoo/install/rk3588_linux_aarch64
 EAI182X_ASR_MODEL_DIR=/home/pi/eai182x/models/Qwen3-ASR-0.6B-w4a16-8-offline
 ```
 
-## Install Qwen3-TTS-1.7B (experimental)
+## Qwen3-TTS-1.7B on RK1828 (unavailable on the tested stack)
 
-Complete the speech demo build setup in the ASR section before running these commands. The RK1828 test loaded the model and then hit `TALKER Error occurred during inference` on the first synthesis request. Use this procedure to reproduce the check with your driver, runtime, and weights. Enable the Whisplay provider only after the native demo produces a playable WAV.
+**Use Piper on the Pi 5 CPU for offline speech synthesis with RKNN3 1.2.0.** The official Qwen3-TTS-12Hz-1.7B-Base `v1.1.0` model and Model Zoo V1.2.0 demo failed on the EAI182X-M2 with RKNN3 runtime and card firmware 1.2.0. The failure reproduced with TTS running alone, at 1,896 MB of 5,120 MB card memory. All 12 model files used by the demo passed their published SHA256 checks. [Piper setup](#run-services-on-the-pi-cpu)
+
+Talker completed prefill, then the built-in sampler failed before the first codec token. The demo stayed in its completion wait after reporting `TALKER Error occurred during inference`. A host-side sampler generated the first token on the same hardware, but the subsequent Code Predictor still failed and no WAV was produced. Rockchip's issue tracker records the same initial failure. [Rockchip issue #34](https://github.com/airockchip/rknn3-model-zoo/issues/34)
+
+The model card lists Runtime 1.1.0 as the validated version. A complete 1.1.0 stack remains unverified on the Pi 5. Swapping just the client library to 1.1.0 caused a protocol fingerprint mismatch with the 1.2.0 transfer proxy. Use matching runtime components when testing another version. [Qwen3-TTS model card](https://huggingface.co/RKNNAI/RK182X-TTS-Qwen3-TTS-12Hz-1.7B-Base/tree/v1.1.0)
+
+The commands below are for reproducing the test or verifying a different runtime and model combination. Complete the speech demo build setup in the ASR section first.
 
 ```bash
 work="$HOME/eai182x"
@@ -190,6 +196,8 @@ timeout 120 ./rknn_qwen3_tts_demo "$work/models/tts-demo" girl_base "$out" '你�
 ```
 
 [Qwen3-TTS model](https://www.modelscope.cn/models/RKNNAI/RK182X-TTS-Qwen3-TTS-12Hz-1.7B-Base) · [Rockchip TTS demo](https://github.com/airockchip/rknn3-model-zoo/tree/V1.2.0/examples/Qwen3_TTS)
+
+Set the card TTS provider only after the native demo returns successfully and produces a playable WAV.
 
 ```dotenv
 TTS_SERVER=eai182x
