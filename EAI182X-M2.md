@@ -1,4 +1,4 @@
-The EASY EAI EAI182X-M2 lets Whisplay run local chat, photo understanding, and speech recognition on the RK1828. English TTS with [VITS LJSpeech](#run-english-tts-with-vits-ljspeech) works on the card with RKNN3 1.2.0. The tested Qwen3-TTS models fail on that stack. For offline Mandarin speech synthesis, [Piper is verified on the Pi 5 CPU](#run-services-on-the-pi-cpu). Whisplay selects the chat, vision, ASR, and TTS providers independently, so you can run some services on the card and others on the Raspberry Pi.
+The EASY EAI EAI182X-M2 lets Whisplay run local chat, photo understanding, and speech recognition on the RK1828. With EAI182X-M2 support, Whisplay defaults to English [VITS LJSpeech](#run-english-tts-with-vits-ljspeech) when you set `TTS_SERVER=eai182x`. VITS works on the card with RKNN3 1.2.0. The tested Qwen3-TTS models fail on that stack. For offline Mandarin speech synthesis, [Piper is verified on the Pi 5 CPU](#run-services-on-the-pi-cpu). Whisplay selects the chat, vision, ASR, and TTS providers independently, so you can run some services on the card and others on the Raspberry Pi.
 
 ## Measured RK1828 memory and deployment choices
 
@@ -162,7 +162,7 @@ EAI182X_ASR_MODEL_DIR=/home/pi/eai182x/models/Qwen3-ASR-0.6B-w4a16-8-offline
 
 ## Qwen3-TTS-1.7B on RK1828 (unavailable on the tested stack)
 
-**Use Piper on the Pi 5 CPU for offline speech synthesis with RKNN3 1.2.0.** The official Qwen3-TTS-12Hz-1.7B-Base `v1.1.0` model and Model Zoo V1.2.0 demo failed on the EAI182X-M2 with RKNN3 runtime and card firmware 1.2.0. The failure reproduced with TTS running alone, at 1,896 MB of 5,120 MB card memory. All 12 model files used by the demo passed their published SHA256 checks. [Piper setup](#run-services-on-the-pi-cpu)
+**Use Piper on the Pi 5 CPU for offline Mandarin speech synthesis with RKNN3 1.2.0.** The official Qwen3-TTS-12Hz-1.7B-Base `v1.1.0` model and Model Zoo V1.2.0 demo failed on the EAI182X-M2 with RKNN3 runtime and card firmware 1.2.0. The failure reproduced with TTS running alone, at 1,896 MB of 5,120 MB card memory. All 12 model files used by the demo passed their published SHA256 checks. [Piper setup](#run-services-on-the-pi-cpu)
 
 Talker completed prefill, then the built-in sampler failed before the first codec token. The demo stayed in its completion wait after reporting `TALKER Error occurred during inference`. A host-side sampler generated the first token on the same hardware, but the subsequent Code Predictor still failed and no WAV was produced. Rockchip's issue tracker records the same initial failure. [Rockchip issue #34](https://github.com/airockchip/rknn3-model-zoo/issues/34)
 
@@ -205,6 +205,7 @@ Set the card TTS provider only after the native demo returns successfully and pr
 
 ```dotenv
 TTS_SERVER=eai182x
+EAI182X_TTS_ENGINE=qwen3
 EAI182X_TTS_BINARY=/home/pi/eai182x/rknn3-model-zoo/install/rk3588_linux_aarch64/rknn_Qwen3_TTS_demo/rknn_qwen3_tts_demo
 EAI182X_TTS_MODEL_DIR=/home/pi/eai182x/models/tts-demo
 EAI182X_TTS_SPEAKER=girl_base
@@ -212,7 +213,7 @@ EAI182X_TTS_SPEAKER=girl_base
 
 ## Run English TTS with VITS LJSpeech
 
-The Rockchip VITS demo generated a 5.10-second, 22,050 Hz mono WAV in 0.77 seconds of inference on Pi 5 with RKNN3 1.2.0. It used official LJSpeech example assets converted with Toolkit 1.2.0. The demo also documents the English VCTK multi-speaker model. The Whisplay `eai182x` TTS provider invokes the Qwen3-TTS demo, so use these steps to run VITS independently. [Rockchip VITS example](https://github.com/airockchip/rknn3-model-zoo/tree/V1.2.0/examples/vits)
+The Rockchip VITS demo generated a 5.10-second, 22,050 Hz mono WAV in 0.77 seconds of inference on Pi 5 with RKNN3 1.2.0. It used official LJSpeech example assets converted with Toolkit 1.2.0. The demo also documents the English VCTK multi-speaker model. These steps install the native demo used by the Whisplay VITS provider. [Rockchip VITS example](https://github.com/airockchip/rknn3-model-zoo/tree/V1.2.0/examples/vits)
 
 On a machine with [RKNN3 Toolkit 1.2.0](https://github.com/airockchip/rknn3-toolkit/tree/v1.2.0) and the V1.2.0 Model Zoo, download and convert the VITS example. The `rk1820` target is used for these model files on the RK1828.
 
@@ -237,6 +238,33 @@ LD_LIBRARY_PATH="$PWD/lib" ./rknn_vits_demo \
   --text 'Hello! This is an offline speech synthesis test.' \
   --output "$PWD/vits-test.wav"
 aplay "$PWD/vits-test.wav"
+```
+
+With a Whisplay build containing the VITS integration, set the following values in `.env` and restart Whisplay. VITS LJSpeech speaks English. Existing configurations with Qwen-specific `EAI182X_TTS_BINARY`, `EAI182X_TTS_MODEL_DIR`, or `EAI182X_TTS_SPEAKER` keep using the Qwen3 demo until you explicitly select VITS.
+
+```dotenv
+TTS_SERVER=eai182x
+EAI182X_TTS_ENGINE=vits
+EAI182X_VITS_BINARY=/home/pi/eai182x/rknn3-model-zoo/install/rk3588_linux_aarch64/rknn_vits_demo/rknn_vits_demo
+EAI182X_VITS_MODEL_DIR=/home/pi/eai182x/models/vits
+```
+
+## Run ASR and TTS on the card with Ollama on the Pi
+
+This combination passed a Whisplay smoke test on Pi 5 and RK1828 with RKNN3 1.2.0. A recorded Mandarin question went through Qwen3-ASR on the card, Gemma 4 answered in English on the Pi CPU, and VITS returned a 22,050 Hz mono WAV. Ollama reported 100% CPU and a 2,048-token context.
+
+Install [Qwen3-ASR](#install-qwen3-asr-06b) and [VITS LJSpeech](#run-english-tts-with-vits-ljspeech) and keep the model paths from those sections. Start a local Ollama that supports Gemma 4 and run `ollama pull gemma4:e2b`. If you previously ran RKLLM3 Server for chat, stop its model service to release card memory for speech. Set the Ollama endpoint to the local port you actually use.
+
+```dotenv
+ASR_SERVER=eai182x
+LLM_SERVER=ollama
+TTS_SERVER=eai182x
+EAI182X_TTS_ENGINE=vits
+OLLAMA_ENDPOINT=http://127.0.0.1:11434
+OLLAMA_MODEL=gemma4:e2b
+OLLAMA_ENABLE_TOOLS=false
+ENABLE_THINKING=false
+SYSTEM_PROMPT="You are an offline voice assistant. Understand the user's language and reply in concise spoken English."
 ```
 
 ## Run services on the Pi CPU
