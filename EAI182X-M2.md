@@ -12,10 +12,13 @@ Tested on a Raspberry Pi 5 with a 5,120 MB RK1828, PCIe driver 3.3.1, RKNN3 runt
 | Qwen3-ASR-0.6B | — | — | — | 1,834 | Returned a Chinese transcript with a recognition error in the test phrase |
 | InternVL3-2B + Qwen3-ASR-0.6B | — | — | — | 3,844 | ASR returned a transcript while the vision server was still resident after the photo request |
 | VITS LJSpeech (English TTS) | 116 | — | — | 116 | Produced a 5.22-second WAV. Usage stayed at 116 MB after synthesis and returned to 36 MB when the worker exited |
+| InternVL3-2B + Qwen3-ASR-0.6B + VITS LJSpeech | — | 3,926 | 3,926 | — | All three models stayed resident and completed English voice chat and photo questions |
 
 The standalone VITS worker used 80 MB above the idle baseline. In a separate English TTS run, VITS LJSpeech raised sampled card usage from 1,868 MB with Qwen3.5-2B resident to 1,949 MB. This test ran before a new chat or photo request, while the card still had that measured starting headroom.
 
-After the test processes exited, usage returned to 36 MB. After ASR alone exited in the combined run, the resident InternVL3 server returned to 1,795 MB.
+For the three-model English test, card usage was 3,470 MB after the first ASR request, 3,926 MB after text chat and TTS, and 3,926 MB after the photo question, TTS, and a repeat ASR request. These readings are point-in-time snapshots.
+
+After the standalone test processes exited, usage returned to 36 MB. After ASR alone exited in the combined run, the resident InternVL3 server returned to 1,795 MB.
 
 - **Qwen3.5 chat and photos on the card**. Qwen3-ASR failed to initialize alongside both Qwen3.5 variants in separate tests. Use CPU Zipformer for speech recognition and CPU Piper for playback if you want these Qwen models for offline voice chat.
 - **Chat, photos, and ASR on the card**. InternVL3-2B and Qwen3-ASR completed the co-residency smoke test. Piper can provide speech synthesis on the Pi.
