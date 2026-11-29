@@ -15,8 +15,8 @@ For the Whisplay HAT with an SPI LCD, use the [Pi 5 Offline prebuilt image](Preb
 
 ## Download and flash
 
-- [Pi 5 Offline Plus image, 2026-11-29](https://img-storage.pisugar.uk/whisplay-pi5-offline-plus-20261129.img.gz)
-- [SHA-256 checksum](https://img-storage.pisugar.uk/whisplay-pi5-offline-plus-20261129.img.gz.sha256)
+- [Pi 5 Offline Plus image, 2026-11-29, build 2](https://img-storage.pisugar.uk/whisplay-pi5-offline-plus-20261129-2.img.gz)
+- [SHA-256 checksum](https://img-storage.pisugar.uk/whisplay-pi5-offline-plus-20261129-2.img.gz.sha256)
 
 Verify the compressed download, extract the `.img` file, and flash it with Raspberry Pi Imager. Insert the card and power on the Pi. The image is configured to expand the root filesystem on first boot and launch the chatbot after the desktop and local services are ready.
 
