@@ -43,7 +43,7 @@ This image is based on the latest version of the Raspberry Pi OS (Debian Trixie 
 * [Piper](https://github.com/OHF-Voice/piper1-gpl) (text-to-speech, running with piper-http)
 * [Whisplay HAT Driver](https://github.com/PiSugar/Whisplay) (driver for the soundcard and screen)
 * [whisplay-ai-chatbot](https://github.com/PiSugar/whisplay-ai-chatbot) (this project)
-* [pisugar-power-manager](https://github.com/PiSugar/pisugar-power-manager-rs) (v2.3.2, for displaying battery level)
+* [pisugar-power-manager](https://github.com/PiSugar/pisugar-power-manager-rs) (for displaying battery level)
 * [sugar-wifi-conf](https://github.com/PiSugar/sugar-wifi-conf) (config Wi-Fi through BLE)
 
 ## Default Configuration

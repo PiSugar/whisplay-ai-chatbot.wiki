@@ -45,7 +45,7 @@ This image is based on the latest version of the Raspberry Pi OS (Debian Trixie 
 * [melotts.axcl](https://github.com/PiSugar/melotts.axcl) (speech synthesis, text-to-speech, with English model, british accent)
 * [Whisplay HAT Driver](https://github.com/PiSugar/Whisplay) (driver for the soundcard and screen)
 * [whisplay-ai-chatbot](https://github.com/PiSugar/whisplay-ai-chatbot) (this project, v1.2.1)
-* [pisugar-power-manager](https://github.com/PiSugar/pisugar-power-manager-rs) (v2.3.2, for displaying battery level)
+* [pisugar-power-manager](https://github.com/PiSugar/pisugar-power-manager-rs) (for displaying battery level)
 * [sugar-wifi-conf](https://github.com/PiSugar/sugar-wifi-conf) (config Wi-Fi through BLE)
 
 ## How To Use

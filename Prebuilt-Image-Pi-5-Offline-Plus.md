@@ -34,15 +34,17 @@ Flash the resulting `.img` with Raspberry Pi Imager. The first boot expands the 
 
 ## Preinstalled software in v2.5.6
 
-| Component | Version and bundled model |
+See the release notes for the installed component versions. [v2.5.6 release notes](https://github.com/PiSugar/whisplay-ai-chatbot/releases/tag/v2.5.6)
+
+| Component | Details |
 | --- | --- |
 | Raspberry Pi OS Desktop (64-bit) | Debian 13 (Trixie), kernel 6.18.60 |
 | Whisplay AI Chatbot and Node.js | v2.5.6, Node.js v22.23.5 |
-| Whisplay driver | [Whisplay Plus v1.1.0](https://github.com/PiSugar/whisplay-plus/releases/tag/v1.1.0) for DSI, touch, and audio |
+| Whisplay driver | [whisplay-plus](https://github.com/PiSugar/whisplay-plus) for DSI, touch, and audio |
 | Chromium | `1:156.0.8078.114-1~deb13u1+rpt1` |
-| PiSugar Power Manager | 2.4.1-1 |
-| Sugar Wi-Fi Config | v2.3.1 |
-| Whisplay U-Boot | v0.6.0 |
+| PiSugar Power Manager | Battery management |
+| Sugar Wi-Fi Config | BLE Wi-Fi setup |
+| PiSugar U-Boot (`whisplay-u-boot`) | Bootloader |
 | PiSugar battery kernel module | `pisugar_battery` for the shipped `rpi-2712` and `rpi-v8` kernel ABIs |
 | Faster Whisper | 1.2.1 with `tiny` |
 | Ollama | 0.40.19 with `gemma4:e2b` and thinking disabled |

@@ -24,7 +24,7 @@ Connect the HAT with the Pi powered off, then insert the card and power on. If y
 
 Both images use 64-bit Raspberry Pi OS (Debian Trixie), Node.js 22, cloud-init, PiSugar Power Manager, and BLE Wi-Fi setup. The default Wi-Fi country is `GB`. The default SSH credentials are `pi` / `raspberry`, and the default PiSugar Power Manager credentials are `admin` / `admin` for PiSugar 3.
 
-GitHub Actions builds these images from `packaging/pi-gen/basic/` when a version tag is pushed. Build metadata is in `/etc/whisplay-image/basic-release`. Starting with v2.5.2, both images record the Whisplay U-Boot version in `/etc/whisplay-image/u-boot-release`. [Whisplay U-Boot v0.6.0](https://github.com/PiSugar/whisplay-u-boot/releases/tag/v0.6.0)
+GitHub Actions builds these images from `packaging/pi-gen/basic/` when a version tag is pushed. Build metadata is in `/etc/whisplay-image/basic-release`. See the release notes for the installed component versions. [v2.5.6 release notes](https://github.com/PiSugar/whisplay-ai-chatbot/releases/tag/v2.5.6)
 
 ## Preinstalled software in v2.5.6
 
@@ -32,10 +32,10 @@ GitHub Actions builds these images from `packaging/pi-gen/basic/` when a version
 | --- | --- | --- |
 | Raspberry Pi OS Desktop (64-bit) | Debian 13 (Trixie), kernel 6.18.60 | Debian 13 (Trixie), kernel 6.18.60 |
 | Whisplay AI Chatbot and Node.js | v2.5.6, Node.js v22.23.5 | v2.5.6, Node.js v22.23.5 |
-| Whisplay driver | [`736975188e`](https://github.com/PiSugar/Whisplay/commit/736975188ebbe146d319e450aad19c218a310611) | [`b29d38cd75`](https://github.com/PiSugar/whisplay-plus/commit/b29d38cd7538d33a783c9b33618010c57a53a407) |
-| PiSugar Power Manager | 2.4.1-1 | 2.4.1-1 |
-| Sugar Wi-Fi Config | v2.3.1 | v2.3.1 |
-| Whisplay U-Boot | v0.6.0 | v0.6.0 |
+| Whisplay driver | [Whisplay](https://github.com/PiSugar/Whisplay) | [whisplay-plus](https://github.com/PiSugar/whisplay-plus) |
+| PiSugar Power Manager | Battery management | Battery management |
+| Sugar Wi-Fi Config | BLE Wi-Fi setup | BLE Wi-Fi setup |
+| PiSugar U-Boot (`whisplay-u-boot`) | Bootloader with SPI splash | Bootloader |
 | Chromium | — | `1:156.0.8078.114-1~deb13u1+rpt1` |
 | PiSugar battery kernel module | — | `pisugar_battery` for the shipped kernel ABIs |
 
