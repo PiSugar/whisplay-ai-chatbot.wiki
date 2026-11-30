@@ -15,33 +15,54 @@ This project can run completely offline on the Pi 5. You can follow the video tu
 
 ## Prebuilt Image
 
-Choose the image that matches your screen:
+This page covers the Whisplay HAT with an SPI LCD. For the MIPI DSI touchscreen, see [Pi 5 Offline Plus](Prebuilt-Image-Pi-5-Offline-Plus).
 
-| Hardware | Image |
+The [v2.5.6 release](https://github.com/PiSugar/whisplay-ai-chatbot/releases/tag/v2.5.6) provides this image as five parts totaling 7.63 GiB.
+
+- Image parts [01](https://github.com/PiSugar/whisplay-ai-chatbot/releases/download/v2.5.6/whisplay-pi5-offline.img.gz.part-01) · [02](https://github.com/PiSugar/whisplay-ai-chatbot/releases/download/v2.5.6/whisplay-pi5-offline.img.gz.part-02) · [03](https://github.com/PiSugar/whisplay-ai-chatbot/releases/download/v2.5.6/whisplay-pi5-offline.img.gz.part-03) · [04](https://github.com/PiSugar/whisplay-ai-chatbot/releases/download/v2.5.6/whisplay-pi5-offline.img.gz.part-04) · [05](https://github.com/PiSugar/whisplay-ai-chatbot/releases/download/v2.5.6/whisplay-pi5-offline.img.gz.part-05)
+- [SHA-256 checksums for the parts](https://github.com/PiSugar/whisplay-ai-chatbot/releases/download/v2.5.6/whisplay-pi5-offline.img.gz.parts.sha256)
+- [SHA-256 checksum for the combined archive](https://github.com/PiSugar/whisplay-ai-chatbot/releases/download/v2.5.6/whisplay-pi5-offline.img.gz.sha256)
+
+Download all seven files into the same directory and run these commands.
+
+```sh
+shasum -a 256 -c whisplay-pi5-offline.img.gz.parts.sha256
+cat whisplay-pi5-offline.img.gz.part-* > whisplay-pi5-offline.img.gz
+shasum -a 256 -c whisplay-pi5-offline.img.gz.sha256
+gunzip -k whisplay-pi5-offline.img.gz
+```
+
+Flash the resulting `.img` with Raspberry Pi Imager. The first boot expands the root partition to use the available space on the card.
+
+## Preinstalled software in v2.5.6
+
+| Component | Version and bundled model |
 | --- | --- |
-| Whisplay HAT with an SPI LCD | [Pi 5 Offline image](https://img-storage.pisugar.uk/whisplay-pi5-offline-20261031.img.gz) |
-| Whisplay Plus (Whisplay HAT+) with a MIPI DSI touchscreen | [Pi 5 Offline Plus downloads and setup](Prebuilt-Image-Pi-5-Offline-Plus) |
+| Raspberry Pi OS Desktop (64-bit) | Debian 13 (Trixie), kernel 6.18.60 |
+| Whisplay AI Chatbot and Node.js | v2.5.6, Node.js v22.23.5 |
+| Whisplay driver | [Whisplay HAT v3.2.6](https://github.com/PiSugar/Whisplay/releases/tag/v3.2.6) |
+| PiSugar Power Manager | 2.4.1-1 |
+| Sugar Wi-Fi Config | v2.3.1 |
+| Whisplay U-Boot | v0.6.0 |
+| PiSugar battery kernel module | `pisugar_battery` for the shipped `rpi-2712` and `rpi-v8` kernel ABIs |
+| Faster Whisper | 1.2.1 with `tiny` |
+| Ollama | 0.40.19 with `gemma4:e2b` and thinking disabled |
+| Piper HTTP | 1.8.0 with `en_US-amy-medium` |
+| openWakeWord | 0.6.0 with `hey_jarvis` enabled |
 
-### Pi 5 Offline image details for Whisplay HAT
+Chatbot starts and stops Faster Whisper and Piper HTTP. Ollama runs under
+systemd and is ready before the chatbot starts. [Full Debian package list](https://github.com/PiSugar/whisplay-ai-chatbot/releases/download/v2.5.6/whisplay-pi5-offline.info)
 
-* Compressed size: 6.50 GiB (6,977,937,515 bytes)
-* SHA256: `f2f0a586557f73eb9b17cefb350abbf20eb37466d7b22060e2f3272032c73206`
-* [Download the SHA256 checksum file](https://img-storage.pisugar.uk/whisplay-pi5-offline-20261031.img.gz.sha256)
+### Default image configuration
 
-Remember to **extract** the `.gz` file into an `.img` file before flashing it.
+- The Whisplay daemon launches the chatbot at boot when the Ollama API is ready.
+- Say **“Hey Jarvis”** to activate hands-free voice interaction.
+- The default SSH credentials are `pi` / `raspberry`. PiSugar Power Manager uses `admin` / `admin` with PiSugar 3.
 
-```
-SSH
-user: pi
-password: raspberry
+<details>
+<summary>Previous image and October 2026 release history</summary>
 
-pisugar-power-manager
-model: pisugar3
-user: admin
-password: admin
-```
-
-**Note**: The image includes the first-boot root filesystem expansion service. On first boot, it will automatically expand the root partition to use the available space on the SD card.
+[October 31 archive](https://img-storage.pisugar.uk/whisplay-pi5-offline-20261031.img.gz) · [SHA-256 checksum](https://img-storage.pisugar.uk/whisplay-pi5-offline-20261031.img.gz.sha256)
 
 **2026-10-31 update:** This image was rebuilt from the latest verified Pi 5 TF card. The first-boot expansion and Whisplay sound-card compatibility safeguards from the previous release remain in place. Before publication, runtime chatbot data, saved Wi-Fi profiles, shell histories, logs, and every active third-party API key, access token, and secret field were removed from the distribution copy. The final ext4 filesystem, gzip stream, and decompressed image hash were verified offline.
 
@@ -49,25 +70,7 @@ password: admin
 
 **2026-10-29 update:** This image fixes the first-boot filesystem expansion loop reported with the 2026-10-28 image in [Issue #81](https://github.com/PiSugar/whisplay-ai-chatbot/issues/81#issuecomment-6469134035). Expansion after a fresh flash and a subsequent reboot have both been verified on a Raspberry Pi 5 with a 32 GB card. If the previous image repeatedly shows an expansion error, download this replacement and reflash the card.
 
-This image is based on the latest version of the Raspberry Pi OS (Debian Trixie with the Raspberry Pi Desktop 64-bit, 2025-12-24) and comes pre-installed with the following software:
-
-* [Faster-Whisper](https://github.com/SYSTRAN/faster-whisper) (speech-to-text, `faster-whisper` 1.2.1, preloaded `tiny` model, running on a local Python server)
-* [Ollama](https://github.com/ollama/ollama) (preloaded `gemma4:e2b`; the previous `qwen3:1.7b` model has been removed)
-* [Piper](https://github.com/OHF-Voice/piper1-gpl) (`piper-tts[http]` 1.3.0, preloaded `en_US-amy-medium`, running with piper-http)
-* [openWakeWord](https://github.com/dscripka/openWakeWord) 0.6.0 (installed in a Python 3.11 pyenv environment, with the `hey_jarvis` model preloaded and wake-word detection enabled by default)
-* [Whisplay HAT Driver](https://github.com/PiSugar/Whisplay) v3.2.6 (driver for the sound card and screen)
-* [whisplay-ai-chatbot](https://github.com/PiSugar/whisplay-ai-chatbot) v2.1.7 (pre-installed and configured for the local offline stack)
-* [pisugar-power-manager](https://github.com/PiSugar/pisugar-power-manager-rs) v2.3.2 (for displaying the battery level)
-* [sugar-wifi-config (`sugar-wifi-conf`)](https://github.com/PiSugar/sugar-wifi-conf) v2.3.1 (configures Wi-Fi through BLE)
-
-### Default image configuration
-
-* The Whisplay daemon starts `whisplay-ai-chatbot` automatically at boot. It waits for the Ollama API to become ready before launching the chatbot.
-* Wake-word detection is enabled by default. Say **“Hey Jarvis”** to activate the chatbot hands-free.
-* Ollama contains only the `gemma4:e2b` model used by the default chatbot configuration.
-* The chatbot `data/` directory and its runtime cache are empty in the distributed image.
-* Saved Wi-Fi network profiles are removed from the image. Configure Wi-Fi through the PiSugar app or web Wi-Fi configuration page after first boot if needed.
-* The Whisplay daemon has passwordless sudo permission only for system reboot and power-off operations.
+</details>
 
 ## Important Update
 
@@ -94,7 +97,7 @@ The project folder is located at `~/whisplay-ai-chatbot`. You can edit the `.env
 After modifying the configuration, you need to restart the service by running the following command:
 
 ```bash
-sudo systemctl restart chatbot.service
+whisplay service restart
 ```
 
 This will apply the new settings.
