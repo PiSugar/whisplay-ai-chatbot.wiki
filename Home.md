@@ -83,6 +83,8 @@ The fastest way to get started is to flash a pre-built image onto your SD card:
 
 [LLM Tools](Tools) — Web search/page fetch tools and the optional Hardness local command tool
 
+[Google Agent Mesh](Google-Agent-Mesh) — Connect Whisplay to remote Ollama models, MCP tools, and A2A agents
+
 [Web Display](Web-Display) — Browser-based display simulator for development and headless setups
 
 [Connect to OpenClaw](Connect-to-OpenClaw) — Use the chatbot as an IM client connected to OpenClaw
