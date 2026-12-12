@@ -28,8 +28,6 @@ The fastest way to get started is to flash a pre-built image onto your SD card:
 
 [Prebuilt Image — Pi 5 Offline Plus](Prebuilt-Image-Pi-5-Offline-Plus) — Offline setup for Pi 5 with the Whisplay Plus touchscreen
 
-[Prebuilt Image — Lyra Whisplay Plus](Prebuilt-Image-Lyra-Whisplay-Plus) — Buildroot for Luckfox Lyra Zero W with the Whisplay HAT+ touchscreen
-
 [Pre-built Image — AI HAT+ 2](Prebuild-Image-‐-AI-HAT+-2) — Fully offline setup with Raspberry Pi AI HAT+ 2 (Hailo-10H)
 
 
