@@ -52,8 +52,8 @@ PiSugar 3 monitoring starts automatically and listens locally on TCP port 8423. 
 ### What happens on boot
 
 1. **First boot.** LVGL draws the chat interface and handles touch input. Chromium warms up in the background on a private virtual display. Once it paints the blank test page, CRIU saves that browser session to the microSD card. Keep at least 512 MiB free and leave the board powered during capture. On one Lyra Zero W, warmup took about 271 seconds and saving took another 23 seconds.
-2. **Later boots.** The launcher restores the same browser session and checks that it can paint new frames before showing **Chromium · Ready**. Two tests took about 26 seconds from starting the restore helper. This excludes Linux boot time and the time to open the first HTML app. Card speed and software versions affect the result.
-3. **Opening an app.** The browser connects to the current local chatbot service. LVGL switches screens after the browser registers and paints. Swipe from the left edge and tap **Exit** to return to chat.
+2. **Later boots.** The launcher restores the browser and verifies that it can paint new frames. This first check took about 26 seconds on a Lyra Zero W. Chromium then connects to the local chatbot in the background. **Chromium · Ready** appears only after registration and a second repaint check. If prewarming falls back to a cold start, the loading timer restarts at zero.
+3. **Opening an app.** Selecting an app loads its document in the connected browser. LVGL stays in front until the document reports ready. Swipe from the left edge and tap **Exit** to return to chat.
 
 The snapshot contains the blank browser and its virtual display. It excludes the Wi-Fi session, chatbot process, conversations and open apps. The host reconnects to Wi-Fi normally. An app-only update can keep using the same checkpoint. Each device creates its own checkpoint under `/opt/whisplay-debian/var/lib/whisplay-chromium`. Keep those files private. The downloadable image contains no saved browser memory.
 
